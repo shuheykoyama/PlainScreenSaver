@@ -213,7 +213,6 @@
 				1A000012000000000000000A /* Frameworks */,
 				1A00001D000000000000000A /* Resources */,
 				1A000009000000000000000A /* Embed PlugIns */,
-				1A000042000000000000000A /* Register Extensions */,
 			);
 			buildRules = (
 			);
@@ -285,27 +284,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		1A000042000000000000000A /* Register Extensions */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Register Extensions";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "find \"$CODESIGNING_FOLDER_PATH\" -name '*.appex' -exec pluginkit -a {} \\;\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1A00001C000000000000000A /* Sources */ = {
