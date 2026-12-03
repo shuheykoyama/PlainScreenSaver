@@ -123,11 +123,13 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 拡張はサンドボックス内で動く。`NSHomeDirectory()` は拡張のコンテナを指す。
 - 第 1 案: 拡張に `com.apple.security.assets.pictures.read-only` を付け、`~/Pictures/<フォルダ名>` を読む。ピクチャフォルダへの読み取り専用アクセスを許可する公式の entitlement（https://developer.apple.com/documentation/bundleresources/security-entitlements ）。実際のパスは `FileManager.default.urls(for: .picturesDirectory, ...)`、または `getpwuid(getuid())` で解決する。**拡張ポイントで実際に読めるかは未確認**。
 - 第 2 案（第 1 案で読めない場合）: 拡張コンテナ内（`NSHomeDirectory()` 配下）のフォルダを使う。コンテナ名を決め打ちしない。
-- フォルダ名は作者と相談して決める（仮: `~/Pictures/StillSaver`）。
+- フォルダは `~/Pictures/PlainSaver`。
 
 ### 4.8 登録・署名
 
-- 登録するのは `~/Applications/` に置いた Release ビルドだけにする。Debug ビルドでは自動登録しない（登録用のビルドフェーズは Release でだけ動かす）。
+- 登録するのは `~/Applications/` に置いた Release ビルドだけにする。手順は `scripts/install.sh`（`xcodebuild install` で `~/Applications` に直接ビルドし、`pluginkit -a` する）。
+  - Xcode は macOS のアプリをビルドすると必ず LaunchServices に登録し（`lsregister -f -R -trusted`）、それで中の拡張も登録される。止めるビルド設定はない（swift-build の `ProductPostprocessingTaskProducer.swift`、`addAppProductRegistrationTasks`。2026-12-04 に実機でも確認）。
+  - そのため、確認用の Debug ビルドは拡張のスキーム（`PlainSaverExtension`）だけをビルドする。拡張だけなら登録されない。ホストアプリを Debug でビルドすると、その場所も登録されてしまう。
   - 理由 1: 同じ拡張が複数の場所に登録されていると、意図しないコピーが読み込まれて黒画面になることがある（AppexSaverMinimal の README）。
   - 理由 2: フェーズ 1 で、Debug の登録を外して WallpaperAgent を再起動したあと、スクリーンセーバーの選択が既定に戻った。登録先を 1 か所に固定しておけば起きにくいと考える（推測）。
 - 登録は `pluginkit -a <appex>`、確認は `pluginkit -m -v -D -A -i <bundle id>`。読み込まれたバンドルのパスをログに出す。
@@ -184,3 +186,5 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 2026-12-04: デコードは全画面で必要な最大サイズで 1 回だけ行って共有し、画面の比率での切り抜きはしない。比率の異なる画面が混在するため（§4.5）。
 - 2026-12-04: 登録は `~/Applications/` の Release ビルドだけにし、Debug ビルドでは自動登録しない。二重登録と、選択が既定に戻る問題への対策（§4.8）。
 - 2026-12-04: Xcode プロジェクトは AppexSaverMinimal を複製して改名する。ライセンス表記は残し、PaperSaver、設定画面、虹色のアニメーションを削る。署名、登録用のビルドフェーズ、Info.plist がフェーズ 1 で動作を確認済みのため（§4.1）。
+- 2026-12-04: プロダクト名は PlainSaver（bundle ID `com.shuheykoyama.PlainSaver`）、画像フォルダは `~/Pictures/PlainSaver`。
+- 2026-12-04: テンプレートの登録用ビルドフェーズは削除し、`scripts/install.sh` で登録する。Xcode がビルドしたアプリを必ず LaunchServices に登録するため、ビルドフェーズを Release に限っても、ビルドした場所が登録されてしまう（§4.8）。
