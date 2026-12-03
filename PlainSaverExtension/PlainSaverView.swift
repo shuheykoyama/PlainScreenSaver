@@ -5,8 +5,7 @@
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
 //  ScreenSaverView that displays the rainbow color animation. The animation
-//  logic lives in RainbowAnimator (shared with the host app's PreviewView);
-//  the two user settings come from AppexSaverSettings.
+//  logic lives in RainbowAnimator.
 //
 //  Two equally valid rendering options exist for an app-extension screensaver:
 //    1. Drive the drawing yourself, with Core Animation or your own timer, and
@@ -29,8 +28,6 @@ private let logger = AppexLog.logger("View")
 final class PlainSaverView: ScreenSaverView {
 
     private let animator = RainbowAnimator()
-    private let settings = AppexSaverSettings.shared
-    private var settingsObserver: NSObjectProtocol?
 
     #if DEBUG
     private let diagnostics = ViewDiagnostics()
@@ -48,9 +45,6 @@ final class PlainSaverView: ScreenSaverView {
     }
 
     deinit {
-        if let observer = settingsObserver {
-            NotificationCenter.default.removeObserver(observer)
-        }
         animator.stop()
         logger.info("deinit")
     }
@@ -79,7 +73,6 @@ final class PlainSaverView: ScreenSaverView {
         diagnostics.didStartAnimation(self)
         #endif
         super.startAnimation()
-        applySettings()
         animator.start()
     }
 
@@ -113,8 +106,6 @@ final class PlainSaverView: ScreenSaverView {
                 animator.attach(to: layer)
                 animator.updateBounds(bounds)
             }
-            applySettings()
-            observeSettings()
             animator.start()
         } else {
             animator.stop()
@@ -136,27 +127,5 @@ final class PlainSaverView: ScreenSaverView {
         #if DEBUG
         diagnostics.logGeometry(self, "setFrameSize")
         #endif
-    }
-
-    // MARK: - Settings
-
-    /// Called when a view starts and whenever the store changes. The Wallpaper
-    /// agent keeps one instance of the extension running across activations,
-    /// so each new view must read the store afresh rather than trust values
-    /// cached by an earlier one.
-    private func applySettings() {
-        settings.reload()
-        animator.interval = settings.cycleInterval
-        animator.showsLabel = settings.showsVersionLabel
-        logger.info("applySettings interval=\(self.animator.interval, privacy: .public) showsLabel=\(self.animator.showsLabel, privacy: .public)")
-    }
-
-    private func observeSettings() {
-        guard settingsObserver == nil else { return }
-        settingsObserver = NotificationCenter.default.addObserver(
-            forName: AppexSaverSettings.didChangeNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            self?.applySettings()
-        }
     }
 }

@@ -34,11 +34,9 @@
 	<key>NSExtensionContextClass</key>
 	<string>ScreenSaverExtensionContext</string>
 	<key>SSEHasConfigureSheet</key>
-	<true/>
+	<false/>
 	<key>SSENeedsAnimationTimer</key>
 	<false/>
-	<key>ScreenSaverConfigurationSheetViewControllerClass</key>
-	<string>$(PRODUCT_MODULE_NAME).PlainSaverConfigurationViewController</string>
 	<key>ScreenSaverViewControllerClass</key>
 	<string>$(PRODUCT_MODULE_NAME).PlainSaverViewController</string>
 </dict>

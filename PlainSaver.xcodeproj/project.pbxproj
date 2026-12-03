@@ -14,8 +14,6 @@
 		1A000005000000000000000A /* PlainSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000005000000000000000B /* PlainSaverView.swift */; };
 		1A000006000000000000000A /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A000006000000000000000B /* ScreenSaver.framework */; };
 		1A000007000000000000000A /* PlainSaverExtension.appex in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = 1A000007000000000000000B /* PlainSaverExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		1A000030000000000000000A /* PlainSaverConfigurationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000030000000000000000B /* PlainSaverConfigurationViewController.swift */; };
-		1A000080000000000000000A /* AppexSaverSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000080000000000000000B /* AppexSaverSettings.swift */; };
 		1A000081000000000000000A /* AppexDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000081000000000000000B /* AppexDiagnostics.swift */; };
 		1A000031000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A000031000000000000000B /* Assets.xcassets */; };
 		1A000061000000000000000A /* RainbowAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000060000000000000000B /* RainbowAnimator.swift */; };
@@ -62,8 +60,6 @@
 		1A00000E000000000000000B /* PlainSaverExtension-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PlainSaverExtension-Bridging-Header.h"; sourceTree = "<group>"; };
 		1A00000F000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A000011000000000000000B /* PlainSaverExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlainSaverExtension.entitlements; sourceTree = "<group>"; };
-		1A000030000000000000000B /* PlainSaverConfigurationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverConfigurationViewController.swift; sourceTree = "<group>"; };
-		1A000080000000000000000B /* AppexSaverSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppexSaverSettings.swift; sourceTree = "<group>"; };
 		1A000081000000000000000B /* AppexDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppexDiagnostics.swift; sourceTree = "<group>"; };
 		1A000031000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A000050000000000000000B /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = BuildNumber.xcconfig; sourceTree = "<group>"; };
@@ -129,8 +125,6 @@
 				1A000003000000000000000B /* PlainSaverExtension.swift */,
 				1A000004000000000000000B /* PlainSaverViewController.swift */,
 				1A000005000000000000000B /* PlainSaverView.swift */,
-				1A000030000000000000000B /* PlainSaverConfigurationViewController.swift */,
-				1A000080000000000000000B /* AppexSaverSettings.swift */,
 				1A000082000000000000000C /* Diagnostics */,
 				1A000031000000000000000B /* Assets.xcassets */,
 				1A00000E000000000000000B /* PlainSaverExtension-Bridging-Header.h */,
@@ -285,8 +279,6 @@
 				1A000003000000000000000A /* PlainSaverExtension.swift in Sources */,
 				1A000004000000000000000A /* PlainSaverViewController.swift in Sources */,
 				1A000005000000000000000A /* PlainSaverView.swift in Sources */,
-				1A000030000000000000000A /* PlainSaverConfigurationViewController.swift in Sources */,
-				1A000080000000000000000A /* AppexSaverSettings.swift in Sources */,
 				1A000081000000000000000A /* AppexDiagnostics.swift in Sources */,
 				1A000067000000000000000A /* Logger.swift in Sources */,
 				1A000061000000000000000A /* RainbowAnimator.swift in Sources */,
