@@ -1,0 +1,169 @@
+# CLAUDE.md — 静止画スクリーンセーバー（macOS App Extension 方式）
+
+このリポジトリは、指定した画像を表示するだけの macOS スクリーンセーバーを作るためのもの。作者本人だけが自分の Mac で使う。配布はしない。
+
+## 0. 作業ルール
+
+- 返答とドキュメントは日本語。結論を先に書き、理由は必要な分だけ書く。
+- 事実を前提にするときは一次情報で確認し、出典を示す。一次情報とは Apple の公式ドキュメント、SDK ヘッダ、システムバンドルの Info.plist、実機での計測値。確認できていないことは「未確認」「推測」と明記し、事実と分けて書く。
+- 決めかねることは推測で進めず、作者に質問する。特に、仕様の変更や、取り消しにくい操作（システム設定の変更、`pluginkit -r`、ファイルの削除など）の前には必ず確認する。
+- 実機でなければ確認できない操作（システム設定での選択、スクリーンセーバーの起動と解除、パスワード入力）は作者に頼む。そのときは手順と、観察してほしい点を具体的に伝える。
+- 「性能が最優先」。表示中も、解除して通常使用に戻ったあとも、メモリと CPU の負荷を最小にする。推測で終わらせず、計測で示す。
+- コミットは作業単位で細かく分ける。仕様と違う実装にした場合は、このファイルの「決定ログ」に理由を追記する。
+
+## 1. 背景と目的
+
+- 作者はこれまで ArtSaver（.saver 形式）を使ってきた。しかし解除して作業に戻ったあとも `legacyScreenSaver` が約 1GB のメモリを持ったまま残る。これを解消したいのが今回の動機。
+- 原因は legacy 方式の不具合。Sonoma 以降、ScreenSaverView が破棄されずに溜まっていき、解除後も legacyScreenSaver（Wallpaper）が MB から GB 単位のメモリを使い続ける。
+  - 出典: https://lists.apple.com/archives/cocoa-dev/2024/Sep/msg00001.html
+  - 出典: https://developer.apple.com/forums/thread/787444 （FB19204084 ほか）
+- このため、.saver（legacy 方式）は使わず、**スクリーンセーバー用の App Extension（.appex）方式**で作る。
+  - これは Apple 自身のスクリーンセーバーが使っている仕組みで、Aerial 4 も移行済み。
+  - ただし**プライベート API**（Apple が公式に文書化していない拡張ポイント）を使う。OS のアップデートで壊れる可能性がある。自分専用なので、そのリスクは受け入れる。
+  - 出典: https://github.com/AerialScreensaver/Aerial （README）
+  - 出典: https://github.com/AerialScreensaver/AppexSaverMinimal （README / BACKGROUND.md）
+  - 出典: https://aerialscreensaver.github.io/developers/appex-lifecycle/
+
+### 不採用にした案とその理由
+
+- **A: legacy 方式で終了時に `exit(0)` する** → 不採用。Tahoe では「macOS がサードパーティ製セーバーを起動しなくなり、黒画面が続いて再起動するまで直らない」という報告がある（Aerial 開発者、上記 787444 スレッド）。終了と再起動の競合で黒画面になるという指摘もある（https://wadetregaskis.com/how-to-make-a-macos-screen-saver/）。
+- **B: legacy 方式で古いインスタンスを停止して放置する** → C（App Extension 方式）が動かなかった場合の予備案。
+- **自前アプリで全画面表示する** → 不採用。通常のウィンドウはロック画面の上に出せないため、OS の画面ロックと連携できない。さらにアイドル検知のため常駐が必要になり、性能面の利点もない。
+
+## 2. 対象環境
+
+- 2019 年 16 インチ MacBook Pro（Intel i9-9980HK、32GB、Radeon Pro 5600M）、macOS 26.7.3（Tahoe）。この 1 台で動けばよい。
+- ネイティブ解像度は 3072×1920 と想定（未確認）。実際の値は `NSScreen` で取得して確認すること。
+- Xcode のバージョンは未確認。最初に `xcodebuild -version` で確認する。
+
+## 3. 要件（確定）
+
+| 項目 | 内容 |
+|---|---|
+| 表示 | 指定画像を、アスペクト比を保ったまま**画面を埋めるように拡大し、中央を基準に切り抜く**（aspect fill）。黒帯は出さない |
+| 演出 | 一切なし。拡大アニメーション、トランジション、時計などの重ね表示も付けない。表示するだけ |
+| 画面ロック | macOS 標準のスクリーンセーバーとして動かし、OS の「スクリーンセーバ開始後にパスワードを要求」がそのまま機能すること |
+| 選択方法 | システム設定（壁紙 → スクリーンセーバ）から選べること |
+| マルチディスプレイ | 全画面に同じ画像を表示する（ディスプレイごとに別画像にするのは将来の拡張） |
+| 画像ソース | 固定のフォルダ 1 つ。1 枚だけ置いてもよいし、複数枚置いてもよい。隠しファイルと画像以外のファイルは無視する |
+| 対応形式 | ImageIO が読める一般的な画像形式（JPEG / PNG / HEIC など） |
+| 設定 | 同じフォルダに置いた `config.json` で行う。設定 UI（オプションパネル）は作らない |
+| `config.json` がない場合 | `{"mode":"random","interval":0}` として扱う |
+| `random` | 起動のたびにランダムに 1 枚選ぶ。`interval > 0` なら、その秒数ごとにランダムに切り替える。直前と同じ画像は避ける |
+| `sequential` | 毎回 1 枚目から始め、Finder と同じ自然順（`localizedStandardCompare`）に `interval` 秒ごとに切り替える。前回の表示位置は保存しない |
+| フォルダの再読み込み | 起動時だけ |
+| 読み込みに失敗したとき | 黒画面を表示する |
+
+## 4. 設計
+
+### 4.1 構成
+
+- ホストアプリ（登録用の最小限のもの）と、それに埋め込んだ `.appex` の 2 ターゲット。
+- 土台は AppexSaverMinimal（MIT ライセンス）。参照用には `~/ghq` の外などリポジトリ外に clone して使い、取り込んだコードにはライセンス表記を残す。
+- Xcode プロジェクトの作り方（テンプレートの改名か、XcodeGen などで生成するか）は、フェーズ 1 の結果を見て作者と決める。
+
+### 4.2 Info.plist（拡張側）
+
+AppexSaverMinimal の BACKGROUND.md の記載に基づく。
+
+- `CFBundlePackageType = XPC!`
+- `NSExtension` 辞書の中:
+  - `NSExtensionPointIdentifier = com.apple.screensaver`
+  - `NSExtensionPointVersion = 1.0`
+  - `NSExtensionPrincipalClass = $(PRODUCT_MODULE_NAME).<Extension クラス名>`
+- ルート直下:
+  - `NSExtensionContextClass = ScreenSaverExtensionContext`（ないと macOS 14/15 で落ちたという報告あり）
+  - `ScreenSaverViewControllerClass = $(PRODUCT_MODULE_NAME).<ViewController クラス名>`
+  - `SSENeedsAnimationTimer = false`（`animateOneFrame` を毎フレーム呼ばせない）
+  - `SSEHasConfigureSheet = false`
+
+### 4.3 ライフサイクル（AppexSaverMinimal の計測結果に基づく。計測は macOS 27.2 で、26 では未計測）
+
+- `isPreview` は拡張側に渡されない。ビューは `frame: .zero, isPreview: false` で作り、autoresizing でサイズに追従させる。
+- **開始**: `viewDidMoveToWindow()` でウィンドウが付き、かつ bounds が 0 でなくなった時点で読み込みと表示を始める。サイズの確定は `setFrameSize` や `layout` で拾う。`startAnimation()` も開始のきっかけとして扱い、何度呼ばれても問題ない（冪等な）作りにする。
+- **終了**: `stopAnimation()` は、解放されるビューには呼ばれない。ウィンドウが nil になる `viewDidMoveToWindow()` と `stopAnimation()` の**どちらが来ても**、タイマー、オブザーバ、画像参照をすべて解放する。
+- **0×0 のインスタンス**: システム設定の画面が持つインスタンスは、最後までサイズ 0 のまま。何もしない（デコードしない）。
+- **プロセス**: WallpaperAgent は拡張のプロセスを残しておき、次回に再利用する。したがって static な状態はセッションをまたいで残る。**解除後は、全ビューが解放された時点で共有キャッシュも空にする**（参照カウントで管理）。
+- `exit(0)` は使わない。
+- 分散通知 `com.apple.screensaver.willstop` / `didstop` は、ログを取るためと、解放の予備のきっかけとしてのみ使う。
+
+### 4.4 描画
+
+- view は `wantsLayer = true` にする。ただし backing layer の `contents` は直接書き換えず、**専用のサブレイヤー**に画像を載せる。
+  - `contentsGravity = .resizeAspectFill`
+  - `masksToBounds = true`
+  - `contentsScale = window.backingScaleFactor`
+- 画像を差し替えるときは `CATransaction.setDisableActions(true)` で暗黙アニメーションを止める。
+- `animateOneFrame` での描画はしない。
+
+### 4.5 デコード
+
+- ImageIO の `CGImageSourceCreateThumbnailAtIndex` を使う。オプションは次のとおり。
+  - `kCGImageSourceCreateThumbnailFromImageAlways`
+  - `kCGImageSourceCreateThumbnailWithTransform`（EXIF の向きを反映）
+  - `kCGImageSourceShouldCacheImmediately`
+  - `kCGImageSourceThumbnailMaxPixelSize`
+- `MaxPixelSize` は「画面を覆うのに必要な最小の長辺」とする。
+  - 画像の寸法は **EXIF の向きを反映した後**の幅・高さを使う（Orientation 5〜8 のときは幅と高さを入れ替える）。
+  - `scale = max(画面幅px / 画像幅, 画面高px / 画像高)`、`maxPixel = ceil(画像の長辺 × scale)`。画面サイズ（px）は point サイズ × backingScaleFactor。
+  - 複数の画面で共有する場合は、全画面のうち最大の必要サイズでデコードする。キャッシュのキーには「パス + 目標サイズ」を使う。
+- 可能なら、デコード後に画面の比率に合わせて切り抜いてから保持し、メモリを減らす（任意。効果は計測して判断する）。
+- デコードはメインスレッド以外で行い、レイヤーへの反映はメインスレッドで行う。
+- メモリの目安: 3072×1920 の RGBA で約 24MB（計算値）。
+
+### 4.6 タイマー
+
+- `DispatchSourceTimer` を使い、leeway を大きめに取る。`interval == 0` ならタイマーを作らない。
+
+### 4.7 画像フォルダとサンドボックス
+
+- 拡張はサンドボックス内で動く。`NSHomeDirectory()` は拡張のコンテナを指す。
+- 第 1 案: 拡張に `com.apple.security.assets.pictures.read-only` を付け、`~/Pictures/<フォルダ名>` を読む。ピクチャフォルダへの読み取り専用アクセスを許可する公式の entitlement（https://developer.apple.com/documentation/bundleresources/security-entitlements ）。実際のパスは `FileManager.default.urls(for: .picturesDirectory, ...)`、または `getpwuid(getuid())` で解決する。**拡張ポイントで実際に読めるかは未確認**。
+- 第 2 案（第 1 案で読めない場合）: 拡張コンテナ内（`NSHomeDirectory()` 配下）のフォルダを使う。コンテナ名を決め打ちしない。
+- フォルダ名は作者と相談して決める（仮: `~/Pictures/StillSaver`）。
+
+### 4.8 登録・署名
+
+- ビルド後に `pluginkit -a <appex>` で登録する。確認は `pluginkit -m -v -D -A -i <bundle id>`。
+- 同じ拡張が複数の場所に登録されていると、意図しないコピーが読み込まれて黒画面になることがある。登録先は 1 か所に固定し、読み込まれたバンドルのパスをログに出す。
+- リビルド後は `killall WallpaperAgent` を実行し、システム設定を開き直す（AppexSaverMinimal の README / BACKGROUND.md より）。
+- 署名は作者の Apple ID（Personal Team）による自動署名を第 1 案とする。それで登録・読み込みができるかは**未確認**。
+
+## 5. 進め方（フェーズごとに、終わったら作者に報告して判断を仰ぐ）
+
+### フェーズ 1: C（App Extension 方式）が手元で成立するかの検証【ここで続行するか判断する】
+
+1. 作業前に環境を確認する: `sw_vers`、`xcodebuild -version`、`uname -m`。
+2. AppexSaverMinimal をリポジトリ外に clone し、**ほぼそのまま**ビルド、署名、登録する。
+3. 作者に依頼: システム設定で選べるか、スクリーンセーバーとして表示されるか、ロックとパスワード要求が機能するか。
+4. 計測: 起動と解除を 10 回繰り返し、拡張プロセスのメモリ（`footprint <pid>` や `vmmap --summary`、アクティビティモニタの「メモリ」列）を、表示中と解除直後、解除して 1 分後に記録する。増え続けないか、解除後に何 MB 残るかを見る。
+5. `log stream --predicate 'subsystem == "<bundle id>"'` などでライフサイクルを記録し、§4.3 の内容が macOS 26 でも成り立つか確認する。
+6. 結果を表にまとめて報告する。成立しない場合は B（legacy 方式 + 古いインスタンスの停止）に切り替えるかを作者と相談する。
+
+### フェーズ 2: 画像フォルダの読み込み可否
+
+- §4.7 の第 1 案（entitlement + `~/Pictures`）が実際に読めるか、最小のコードで確認する。だめなら第 2 案に切り替える。
+
+### フェーズ 3: 実装
+
+- 画像の読み込み部分: フォルダの走査、自然順の並び替え、`config.json`、ImageIO での縮小デコード、参照カウント付きのキャッシュ。
+- 表示部分: 専用サブレイヤー、ライフサイクル（§4.3）、切り替えタイマー。
+- 純粋なロジック（ファイルの絞り込み、並び替え、乱数選択の重複回避、サイズ計算、config の解析）は拡張から切り離し、ユニットテストを書く。
+
+### フェーズ 4: 実機テスト
+
+- ロックとパスワード要求、スリープからの復帰、外部ディスプレイの抜き差し、10 回連続での起動と解除、表示中と解除後のメモリと CPU。
+- 縦長、横長、EXIF 回転あり、巨大な画像、壊れたファイル、空のフォルダ、`config.json` が不正、の各ケース。
+
+## 6. 未確認事項（フェーズ 1〜2 で解消する）
+
+- macOS 26.7.3 で、App Extension 方式のスクリーンセーバーが期待どおり動くか。
+- Personal Team 署名で登録と読み込みができるか。
+- 解除後に残る拡張プロセスのメモリ量。
+- 拡張から `~/Pictures` を読めるか。
+- §4.3 の挙動（macOS 27.2 で計測されたもの）が macOS 26 でも同じか。
+
+## 7. 決定ログ
+
+- 2026-12-03: legacy の .saver 方式（A: exit(0) / B: 停止して放置）ではなく、App Extension 方式（C）を採用。理由は §1。
+- 2026-12-03: 設定 UI は作らず、`config.json` で設定する。`sequential` は前回位置を保存しない。読み込み失敗時は黒画面。
