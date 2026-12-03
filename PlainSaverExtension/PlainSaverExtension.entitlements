@@ -4,6 +4,9 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- Read the images in ~/Pictures/PlainSaver. -->
+	<key>com.apple.security.assets.pictures.read-only</key>
+	<true/>
 	<!-- Apple's own screensavers carry these two lookups. On macOS 27.2 the
 	     sample renders without them; they stay for the macOS 14 and 15
 	     releases the sample also targets. -->
