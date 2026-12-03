@@ -4,20 +4,9 @@
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
-//  ScreenSaverView that displays the rainbow color animation. The animation
-//  logic lives in RainbowAnimator.
-//
-//  Two equally valid rendering options exist for an app-extension screensaver:
-//    1. Drive the drawing yourself, with Core Animation or your own timer, and
-//       set SSENeedsAnimationTimer to false in Info.plist (this sample).
-//    2. Set SSENeedsAnimationTimer to true and override animateOneFrame():
-//       the framework then calls it at animationTimeInterval, on every view.
-//       Measured on macOS 27.2: 60 calls per second per display at 1/60.
-//
-//  SwiftUI can also be used for screensaver content via NSHostingView: create
-//  the SwiftUI root view, wrap it in NSHostingView, and add it as a subview
-//  of this ScreenSaverView. The Aerial screensaver used this pattern for
-//  weather/clock overlays on top of video playback.
+//  ScreenSaverView for PlainSaver. It draws nothing per frame:
+//  SSENeedsAnimationTimer is false in Info.plist, so animateOneFrame() is not
+//  called on a timer, and the content is a static layer.
 //
 
 import ScreenSaver
@@ -26,8 +15,6 @@ import QuartzCore
 private let logger = AppexLog.logger("View")
 
 final class PlainSaverView: ScreenSaverView {
-
-    private let animator = RainbowAnimator()
 
     #if DEBUG
     private let diagnostics = ViewDiagnostics()
@@ -45,7 +32,6 @@ final class PlainSaverView: ScreenSaverView {
     }
 
     deinit {
-        animator.stop()
         logger.info("deinit")
     }
 
@@ -53,7 +39,9 @@ final class PlainSaverView: ScreenSaverView {
 
     override func makeBackingLayer() -> CALayer {
         let layer = CALayer()
-        layer.backgroundColor = animator.currentBackgroundColor.cgColor
+        // shortcut: a fixed colour stands in for the image, so a working view is
+        // told apart from a black failure screen; phase 3 replaces it.
+        layer.backgroundColor = NSColor.systemTeal.cgColor
         layer.isOpaque = true
         return layer
     }
@@ -62,10 +50,10 @@ final class PlainSaverView: ScreenSaverView {
     //
     // Measured on macOS 27.2: the host calls startAnimation() once per view
     // after sizing its window, but it releases the views at the end of a
-    // session without calling stopAnimation(). The sample therefore starts and
-    // stops the animator from viewDidMoveToWindow() as well (the last call a
-    // released view receives, with a nil window) and treats these two as
-    // optional. RainbowAnimator.start() is idempotent, so either path is safe.
+    // session without calling stopAnimation(). On macOS 26 the process exits
+    // instead. Work started here must therefore also start and stop from
+    // viewDidMoveToWindow() (the last call a released view receives, with a
+    // nil window) and be idempotent.
 
     override func startAnimation() {
         logger.info("startAnimation()")
@@ -73,7 +61,6 @@ final class PlainSaverView: ScreenSaverView {
         diagnostics.didStartAnimation(self)
         #endif
         super.startAnimation()
-        animator.start()
     }
 
     override func stopAnimation() {
@@ -81,7 +68,6 @@ final class PlainSaverView: ScreenSaverView {
         #if DEBUG
         diagnostics.didStopAnimation(self)
         #endif
-        animator.stop()
         super.stopAnimation()
     }
 
@@ -100,21 +86,10 @@ final class PlainSaverView: ScreenSaverView {
         #if DEBUG
         diagnostics.logGeometry(self, "viewDidMoveToWindow")
         #endif
-
-        if self.window != nil {
-            if let layer = self.layer {
-                animator.attach(to: layer)
-                animator.updateBounds(bounds)
-            }
-            animator.start()
-        } else {
-            animator.stop()
-        }
     }
 
     override func layout() {
         super.layout()
-        animator.updateBounds(bounds)
         #if DEBUG
         diagnostics.logGeometryIfChanged(self, "layout")
         #endif

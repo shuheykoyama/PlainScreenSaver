@@ -16,7 +16,6 @@
 		1A000007000000000000000A /* PlainSaverExtension.appex in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = 1A000007000000000000000B /* PlainSaverExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1A000081000000000000000A /* AppexDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000081000000000000000B /* AppexDiagnostics.swift */; };
 		1A000031000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A000031000000000000000B /* Assets.xcassets */; };
-		1A000061000000000000000A /* RainbowAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000060000000000000000B /* RainbowAnimator.swift */; };
 		1A000066000000000000000A /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000064000000000000000B /* Logger.swift */; };
 		1A000067000000000000000A /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000064000000000000000B /* Logger.swift */; };
 /* End PBXBuildFile section */
@@ -63,7 +62,6 @@
 		1A000081000000000000000B /* AppexDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppexDiagnostics.swift; sourceTree = "<group>"; };
 		1A000031000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A000050000000000000000B /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = BuildNumber.xcconfig; sourceTree = "<group>"; };
-		1A000060000000000000000B /* RainbowAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainbowAnimator.swift; sourceTree = "<group>"; };
 		1A000064000000000000000B /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -103,7 +101,6 @@
 				1A000065000000000000000C /* Helpers */,
 				1A000001000000000000000B /* PlainSaverApp.swift */,
 				1A000002000000000000000B /* ContentView.swift */,
-				1A000060000000000000000B /* RainbowAnimator.swift */,
 				1A00000A000000000000000B /* Info.plist */,
 				1A00000B000000000000000B /* PlainSaver.entitlements */,
 			);
@@ -281,7 +278,6 @@
 				1A000005000000000000000A /* PlainSaverView.swift in Sources */,
 				1A000081000000000000000A /* AppexDiagnostics.swift in Sources */,
 				1A000067000000000000000A /* Logger.swift in Sources */,
-				1A000061000000000000000A /* RainbowAnimator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
