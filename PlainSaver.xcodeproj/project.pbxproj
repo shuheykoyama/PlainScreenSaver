@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A0000A0000000000000000A /* PlainSaverCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000A0000000000000000B /* PlainSaverCore.swift */; };
+		1A0000A1000000000000000A /* SlideShow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000A1000000000000000B /* SlideShow.swift */; };
 		1A000001000000000000000A /* PlainSaverApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000000B /* PlainSaverApp.swift */; };
 		1A000002000000000000000A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000002000000000000000B /* ContentView.swift */; };
 		1A000003000000000000000A /* PlainSaverExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000003000000000000000B /* PlainSaverExtension.swift */; };
@@ -45,6 +47,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1A0000A0000000000000000B /* PlainSaverCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverCore.swift; sourceTree = "<group>"; };
+		1A0000A1000000000000000B /* SlideShow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideShow.swift; sourceTree = "<group>"; };
 		1A000001000000000000000B /* PlainSaverApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverApp.swift; sourceTree = "<group>"; };
 		1A000002000000000000000B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1A000003000000000000000B /* PlainSaverExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverExtension.swift; sourceTree = "<group>"; };
@@ -84,6 +88,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1A0000A2000000000000000C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000A0000000000000000B /* PlainSaverCore.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
 		1A000014000000000000000C = {
 			isa = PBXGroup;
 			children = (
@@ -122,6 +134,8 @@
 				1A000003000000000000000B /* PlainSaverExtension.swift */,
 				1A000004000000000000000B /* PlainSaverViewController.swift */,
 				1A000005000000000000000B /* PlainSaverView.swift */,
+				1A0000A1000000000000000B /* SlideShow.swift */,
+				1A0000A2000000000000000C /* Core */,
 				1A000082000000000000000C /* Diagnostics */,
 				1A000031000000000000000B /* Assets.xcassets */,
 				1A00000E000000000000000B /* PlainSaverExtension-Bridging-Header.h */,
@@ -276,6 +290,8 @@
 				1A000003000000000000000A /* PlainSaverExtension.swift in Sources */,
 				1A000004000000000000000A /* PlainSaverViewController.swift in Sources */,
 				1A000005000000000000000A /* PlainSaverView.swift in Sources */,
+				1A0000A0000000000000000A /* PlainSaverCore.swift in Sources */,
+				1A0000A1000000000000000A /* SlideShow.swift in Sources */,
 				1A000081000000000000000A /* AppexDiagnostics.swift in Sources */,
 				1A000067000000000000000A /* Logger.swift in Sources */,
 			);
