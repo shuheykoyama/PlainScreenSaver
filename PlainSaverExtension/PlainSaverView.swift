@@ -10,6 +10,7 @@
 //  shared SlideShow.
 //
 
+import IOSurface
 import ScreenSaver
 import QuartzCore
 
@@ -62,7 +63,7 @@ final class PlainSaverView: ScreenSaverView {
     }
 
     /// Shows `image`, or black when it is nil.
-    func display(_ image: CGImage?) {
+    func display(_ image: IOSurface?) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         imageLayer.contents = image
