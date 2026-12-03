@@ -121,8 +121,10 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 ### 4.7 画像フォルダとサンドボックス
 
 - 拡張はサンドボックス内で動く。`NSHomeDirectory()` は拡張のコンテナを指す。
-- 第 1 案: 拡張に `com.apple.security.assets.pictures.read-only` を付け、`~/Pictures/<フォルダ名>` を読む。ピクチャフォルダへの読み取り専用アクセスを許可する公式の entitlement（https://developer.apple.com/documentation/bundleresources/security-entitlements ）。実際のパスは `FileManager.default.urls(for: .picturesDirectory, ...)`、または `getpwuid(getuid())` で解決する。**拡張ポイントで実際に読めるかは未確認**。
-- 第 2 案（第 1 案で読めない場合）: 拡張コンテナ内（`NSHomeDirectory()` 配下）のフォルダを使う。コンテナ名を決め打ちしない。
+- 第 1 案: 拡張に `com.apple.security.assets.pictures.read-only` を付け、`~/Pictures/<フォルダ名>` を読む。ピクチャフォルダへの読み取り専用アクセスを許可する公式の entitlement（https://developer.apple.com/documentation/bundleresources/security-entitlements ）。実際のパスは `getpwuid(getuid())` で得たホームから組み立てる。
+  - フェーズ 2（2026-12-04、macOS 26.7.3）で、この方式で一覧と画像の読み込みができた（11 件を一覧し、1 枚のサイズを ImageIO で読めた。サンドボックスの拒否ログはなし）。
+  - `FileManager.default.urls(for: .picturesDirectory, ...)` は拡張のコンテナ内のパス（`~/Library/Containers/<bundle id>/Data/Pictures`）を返すため使わない。
+- 第 2 案（第 1 案で読めない場合の予備）: 拡張コンテナ内（`NSHomeDirectory()` 配下）のフォルダを使う。コンテナ名を決め打ちしない。
 - フォルダは `~/Pictures/PlainSaver`。
 
 ### 4.8 登録・署名
@@ -172,10 +174,15 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 解除後に残る拡張プロセスのメモリ量 → 0 MB（プロセスが終了する）。表示中は 15 MB（テンプレートのまま）。比較用の ArtSaver は解除後も残り、1 回あたり約 240 MB 増えた。
 - §4.3 の挙動が macOS 26 でも同じか → プロセスの再利用以外は同じ。違いは §4.3 に記載した。
 
+フェーズ 2 で解消したもの（2026-12-04）:
+
+- 拡張から `~/Pictures` を読めるか → 読めた（§4.7）。
+
 残っているもの:
 
-- 拡張から `~/Pictures` を読めるか（フェーズ 2）。
 - スクリーンセーバーの選択が既定に戻ったきっかけ（`pluginkit -r` か、WallpaperAgent の再起動か）と、再起動・スリープ復帰のあとも選択が保たれるか（フェーズ 4）。
+  - 分かっていること: 選択は `~/Library/Application Support/com.apple.wallpaper/Store/Index.plist` に、拡張の**ファイルパス**（`module.relative`）で保存される。`install.sh` で同じパスに入れ直し、WallpaperAgent を再起動しても、選択は保たれた（2026-12-04、1 回）。
+  - 推測: 選ばれているパスの登録が外れると既定に戻る。
 - スリープからの復帰、ディスプレイの抜き差し（フェーズ 4）。
 
 ## 7. 決定ログ
@@ -188,3 +195,4 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 2026-12-04: Xcode プロジェクトは AppexSaverMinimal を複製して改名する。ライセンス表記は残し、PaperSaver、設定画面、虹色のアニメーションを削る。署名、登録用のビルドフェーズ、Info.plist がフェーズ 1 で動作を確認済みのため（§4.1）。
 - 2026-12-04: プロダクト名は PlainSaver（bundle ID `com.shuheykoyama.PlainSaver`）、画像フォルダは `~/Pictures/PlainSaver`。
 - 2026-12-04: テンプレートの登録用ビルドフェーズは削除し、`scripts/install.sh` で登録する。Xcode がビルドしたアプリを必ず LaunchServices に登録するため、ビルドフェーズを Release に限っても、ビルドした場所が登録されてしまう（§4.8）。
+- 2026-12-04: フェーズ 2 で第 1 案（entitlement + `~/Pictures/PlainSaver`）が読めたため、これを採用する。パスは `getpwuid` のホームから組み立てる（§4.7）。
