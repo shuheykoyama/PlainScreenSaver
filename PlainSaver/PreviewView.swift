@@ -1,6 +1,6 @@
 //
 //  PreviewView.swift
-//  AppexSaverMinimal
+//  PlainSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //

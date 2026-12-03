@@ -1,6 +1,6 @@
 //
 //  AppexSaverSettings.swift
-//  AppexSaverMinimalExtension
+//  PlainSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -22,7 +22,7 @@ final class AppexSaverSettings: NSObject {
     /// Posted on the main queue after a value changes in this process or in the
     /// other instance of the extension, so a live view (the wallpaper or the
     /// System Settings preview while the sheet is open) can apply it at once.
-    static let didChangeNotification = Notification.Name("net.aerialscreensaver.AppexSaverMinimal.settingsDidChange")
+    static let didChangeNotification = Notification.Name("com.shuheykoyama.PlainSaver.settingsDidChange")
 
     enum Key {
         static let cycleInterval = "cycleInterval"
@@ -46,7 +46,7 @@ final class AppexSaverSettings: NSObject {
         // The module name must be this bundle's identifier: inside the sandbox,
         // cfprefsd lets the extension write only its own preference domain.
         let module = Bundle(for: AppexSaverSettings.self).bundleIdentifier
-            ?? "net.aerialscreensaver.AppexSaverMinimal.Extension"
+            ?? "com.shuheykoyama.PlainSaver.Extension"
         moduleName = module
         defaults = ScreenSaverDefaults(forModuleWithName: module) ?? .standard
         defaults.register(defaults: [

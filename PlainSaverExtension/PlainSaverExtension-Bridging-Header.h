@@ -1,6 +1,6 @@
 //
-//  AppexSaverMinimalExtension-Bridging-Header.h
-//  AppexSaverMinimalExtension
+//  PlainSaverExtension-Bridging-Header.h
+//  PlainSaverExtension
 //
 //  Exposes the ScreenSaver framework's undeclared classes to Swift.
 //

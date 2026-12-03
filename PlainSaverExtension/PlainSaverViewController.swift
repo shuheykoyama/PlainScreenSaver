@@ -1,12 +1,12 @@
 //
-//  AppexSaverMinimalViewController.swift
-//  AppexSaverMinimalExtension
+//  PlainSaverViewController.swift
+//  PlainSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
 //  Main view controller for the screensaver. Specified as
 //  ScreenSaverViewControllerClass in Info.plist as
-//  `$(PRODUCT_MODULE_NAME).AppexSaverMinimalViewController`.
+//  `$(PRODUCT_MODULE_NAME).PlainSaverViewController`.
 //
 //  Mirrors Apple's own screensavers (Arabesque, Flurry, Hello): override the
 //  standard initializers and loadView(), and let the framework drive the rest.
@@ -17,11 +17,11 @@ import ScreenSaver
 
 private let logger = AppexLog.logger("ViewController")
 
-@objc(AppexSaverMinimalViewController)
-class AppexSaverMinimalViewController: ScreenSaverViewController {
+@objc(PlainSaverViewController)
+class PlainSaverViewController: ScreenSaverViewController {
 
     /// Strong reference so the framework can't drop the view while this controller still owns it.
-    private var saverView: AppexSaverMinimalView?
+    private var saverView: PlainSaverView?
 
     override init(nibName nibNameOrNil: NSNib.Name?, bundle nibBundleOrNil: Bundle?) {
         logger.info("init(nibName:bundle:)")
@@ -49,7 +49,7 @@ class AppexSaverMinimalViewController: ScreenSaverViewController {
         AppexDiagnostics.didLoadView()
         #endif
 
-        let view = AppexSaverMinimalView(frame: .zero, isPreview: false)
+        let view = PlainSaverView(frame: .zero, isPreview: false)
         view?.autoresizingMask = [.width, .height]
         saverView = view
         self.view = view ?? NSView(frame: .zero)

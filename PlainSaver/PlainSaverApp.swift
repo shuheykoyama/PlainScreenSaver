@@ -1,6 +1,6 @@
 //
-//  AppexSaverMinimalApp.swift
-//  AppexSaverMinimal
+//  PlainSaverApp.swift
+//  PlainSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -12,7 +12,7 @@
 import SwiftUI
 
 @main
-struct AppexSaverMinimalApp: App {
+struct PlainSaverApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

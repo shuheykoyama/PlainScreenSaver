@@ -1,6 +1,6 @@
 //
 //  ScreenSaverPrivate.h
-//  AppexSaverMinimalExtension
+//  PlainSaverExtension
 //
 //  Declarations for the ScreenSaver framework classes that app-extension
 //  screensavers subclass. The framework exports these classes (they appear in

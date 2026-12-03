@@ -1,13 +1,13 @@
 //
-//  AppexSaverMinimalConfigurationViewController.swift
-//  AppexSaverMinimalExtension
+//  PlainSaverConfigurationViewController.swift
+//  PlainSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
 //  Configuration sheet shown when the user clicks "Options…" next to the
 //  screensaver in System Settings. Specified as
 //  ScreenSaverConfigurationSheetViewControllerClass in Info.plist as
-//  `$(PRODUCT_MODULE_NAME).AppexSaverMinimalConfigurationViewController`.
+//  `$(PRODUCT_MODULE_NAME).PlainSaverConfigurationViewController`.
 //
 //  The sheet is presented by System Settings, in its process; this controller
 //  and its view live in the extension's process and reach the sheet through a
@@ -24,8 +24,8 @@ import ScreenSaver
 
 private let logger = AppexLog.logger("Configuration")
 
-@objc(AppexSaverMinimalConfigurationViewController)
-class AppexSaverMinimalConfigurationViewController: ScreenSaverConfigurationViewController {
+@objc(PlainSaverConfigurationViewController)
+class PlainSaverConfigurationViewController: ScreenSaverConfigurationViewController {
 
     private let settings = AppexSaverSettings.shared
     /// Values when the sheet opened, restored on Cancel.
@@ -56,7 +56,7 @@ class AppexSaverMinimalConfigurationViewController: ScreenSaverConfigurationView
         AppexDiagnostics.logManagerState("configuration loadView")
         #endif
 
-        let title = NSTextField(labelWithString: "AppexSaverMinimal")
+        let title = NSTextField(labelWithString: "PlainSaver")
         title.font = .systemFont(ofSize: 15, weight: .semibold)
 
         speedPopUp.addItems(withTitles: ["Slow (6 seconds)", "Normal (3 seconds)", "Fast (1 second)"])

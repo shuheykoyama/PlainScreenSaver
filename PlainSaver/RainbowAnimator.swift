@@ -1,6 +1,6 @@
 //
 //  RainbowAnimator.swift
-//  AppexSaverMinimal
+//  PlainSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -9,7 +9,7 @@
 //  1977 Apple rainbow logo. `interval` sets the time between colours (3 s by
 //  default) and the cross-fade takes two thirds of it, at most 2 s.
 //
-//  Shared between AppexSaverMinimalView (the app extension) and PreviewView
+//  Shared between PlainSaverView (the app extension) and PreviewView
 //  (the host app preview window) so the two render identically. The extension
 //  drives `interval` and `showsLabel` from its settings.
 //
@@ -99,7 +99,7 @@ final class RainbowAnimator {
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
 
         let text = CATextLayer()
-        text.string = "AppexSaverMinimal · v\(version) (\(build))"
+        text.string = "PlainSaver · v\(version) (\(build))"
         text.font = NSFont.systemFont(ofSize: 22, weight: .medium)
         text.fontSize = 22
         text.isHidden = !showsLabel

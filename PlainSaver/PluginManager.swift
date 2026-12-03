@@ -1,6 +1,6 @@
 //
 //  PluginManager.swift
-//  AppexSaverMinimal
+//  PlainSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -25,15 +25,15 @@ class PluginManager: ObservableObject {
     @Published var isCheckingScreensaver: Bool = false
     @Published var screensaverError: String?
 
-    private let bundleIdentifier = "net.aerialscreensaver.AppexSaverMinimal.Extension"
+    private let bundleIdentifier = "com.shuheykoyama.PlainSaver.Extension"
     private let paperSaver = PaperSaver()
     /// PaperSaver identifies an app-extension screensaver by the `.appex` file
     /// stem (the extension target's PRODUCT_NAME), not by CFBundleDisplayName.
-    private let paperSaverModuleName = "AppexSaverMinimalExtension"
+    private let paperSaverModuleName = "PlainSaverExtension"
 
     /// Path to the embedded extension in the app bundle.
     var embeddedExtensionPath: String? {
-        Bundle.main.builtInPlugInsURL?.appendingPathComponent("AppexSaverMinimalExtension.appex").path
+        Bundle.main.builtInPlugInsURL?.appendingPathComponent("PlainSaverExtension.appex").path
     }
 
     /// Version of the embedded extension.
@@ -79,7 +79,7 @@ class PluginManager: ObservableObject {
 
     /// Query pluginkit for this extension's registration status.
     /// Line format to look for:
-    ///   `+    net.aerialscreensaver.AppexSaverMinimal.Extension(1.0) <path>`
+    ///   `+    com.shuheykoyama.PlainSaver.Extension(1.0) <path>`
     private func queryPluginKit() async throws -> (Bool, String?, String?) {
         let output = try runProcess("/usr/bin/pluginkit", arguments: ["-m", "-v", "-p", "com.apple.screensaver"])
 

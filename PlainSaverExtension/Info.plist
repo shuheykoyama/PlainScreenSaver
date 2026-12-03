@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>AppexSaverMinimal</string>
+	<string>PlainSaver</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -29,7 +29,7 @@
 		<key>NSExtensionPointVersion</key>
 		<string>1.0</string>
 		<key>NSExtensionPrincipalClass</key>
-		<string>$(PRODUCT_MODULE_NAME).AppexSaverMinimalExtension</string>
+		<string>$(PRODUCT_MODULE_NAME).PlainSaverExtension</string>
 	</dict>
 	<key>NSExtensionContextClass</key>
 	<string>ScreenSaverExtensionContext</string>
@@ -38,8 +38,8 @@
 	<key>SSENeedsAnimationTimer</key>
 	<false/>
 	<key>ScreenSaverConfigurationSheetViewControllerClass</key>
-	<string>$(PRODUCT_MODULE_NAME).AppexSaverMinimalConfigurationViewController</string>
+	<string>$(PRODUCT_MODULE_NAME).PlainSaverConfigurationViewController</string>
 	<key>ScreenSaverViewControllerClass</key>
-	<string>$(PRODUCT_MODULE_NAME).AppexSaverMinimalViewController</string>
+	<string>$(PRODUCT_MODULE_NAME).PlainSaverViewController</string>
 </dict>
 </plist>

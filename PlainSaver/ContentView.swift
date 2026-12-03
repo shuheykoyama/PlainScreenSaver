@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  AppexSaverMinimal
+//  PlainSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -24,7 +24,7 @@ struct ContentView: View {
                 .font(.system(size: 60))
                 .foregroundColor(.accentColor)
 
-            Text("AppexSaverMinimal")
+            Text("PlainSaver")
                 .font(.largeTitle)
                 .fontWeight(.bold)
 

@@ -1,6 +1,6 @@
 //
 //  AppexDiagnostics.swift
-//  AppexSaverMinimalExtension
+//  PlainSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //

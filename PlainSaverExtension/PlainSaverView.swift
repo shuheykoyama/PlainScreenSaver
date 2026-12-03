@@ -1,6 +1,6 @@
 //
-//  AppexSaverMinimalView.swift
-//  AppexSaverMinimalExtension
+//  PlainSaverView.swift
+//  PlainSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -26,7 +26,7 @@ import QuartzCore
 
 private let logger = AppexLog.logger("View")
 
-final class AppexSaverMinimalView: ScreenSaverView {
+final class PlainSaverView: ScreenSaverView {
 
     private let animator = RainbowAnimator()
     private let settings = AppexSaverSettings.shared
