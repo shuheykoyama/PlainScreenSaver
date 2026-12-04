@@ -7,15 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1A0000A0000000000000000A /* PlainSaverCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000A0000000000000000B /* PlainSaverCore.swift */; };
+		1A0000A0000000000000000A /* PlainScreenSaverCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000A0000000000000000B /* PlainScreenSaverCore.swift */; };
 		1A0000A1000000000000000A /* SlideShow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000A1000000000000000B /* SlideShow.swift */; };
-		1A000001000000000000000A /* PlainSaverApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000000B /* PlainSaverApp.swift */; };
+		1A000001000000000000000A /* PlainScreenSaverApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000000B /* PlainScreenSaverApp.swift */; };
 		1A000002000000000000000A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000002000000000000000B /* ContentView.swift */; };
-		1A000003000000000000000A /* PlainSaverExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000003000000000000000B /* PlainSaverExtension.swift */; };
-		1A000004000000000000000A /* PlainSaverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000004000000000000000B /* PlainSaverViewController.swift */; };
-		1A000005000000000000000A /* PlainSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000005000000000000000B /* PlainSaverView.swift */; };
+		1A000003000000000000000A /* PlainScreenSaverExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000003000000000000000B /* PlainScreenSaverExtension.swift */; };
+		1A000004000000000000000A /* PlainScreenSaverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000004000000000000000B /* PlainScreenSaverViewController.swift */; };
+		1A000005000000000000000A /* PlainScreenSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000005000000000000000B /* PlainScreenSaverView.swift */; };
 		1A000006000000000000000A /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A000006000000000000000B /* ScreenSaver.framework */; };
-		1A000007000000000000000A /* PlainSaverExtension.appex in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = 1A000007000000000000000B /* PlainSaverExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1A000007000000000000000A /* PlainScreenSaverExtension.appex in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = 1A000007000000000000000B /* PlainScreenSaverExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1A000081000000000000000A /* AppexDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000081000000000000000B /* AppexDiagnostics.swift */; };
 		1A000031000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A000031000000000000000B /* Assets.xcassets */; };
 		1A000066000000000000000A /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000064000000000000000B /* Logger.swift */; };
@@ -28,7 +28,7 @@
 			containerPortal = 1A000000000000000000000A /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1A000010000000000000000A;
-			remoteInfo = PlainSaverExtension;
+			remoteInfo = PlainScreenSaverExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -39,7 +39,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				1A000007000000000000000A /* PlainSaverExtension.appex in Embed PlugIns */,
+				1A000007000000000000000A /* PlainScreenSaverExtension.appex in Embed PlugIns */,
 			);
 			name = "Embed PlugIns";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -47,22 +47,22 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1A0000A0000000000000000B /* PlainSaverCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverCore.swift; sourceTree = "<group>"; };
+		1A0000A0000000000000000B /* PlainScreenSaverCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainScreenSaverCore.swift; sourceTree = "<group>"; };
 		1A0000A1000000000000000B /* SlideShow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideShow.swift; sourceTree = "<group>"; };
-		1A000001000000000000000B /* PlainSaverApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverApp.swift; sourceTree = "<group>"; };
+		1A000001000000000000000B /* PlainScreenSaverApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainScreenSaverApp.swift; sourceTree = "<group>"; };
 		1A000002000000000000000B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		1A000003000000000000000B /* PlainSaverExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverExtension.swift; sourceTree = "<group>"; };
-		1A000004000000000000000B /* PlainSaverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverViewController.swift; sourceTree = "<group>"; };
-		1A000005000000000000000B /* PlainSaverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainSaverView.swift; sourceTree = "<group>"; };
+		1A000003000000000000000B /* PlainScreenSaverExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainScreenSaverExtension.swift; sourceTree = "<group>"; };
+		1A000004000000000000000B /* PlainScreenSaverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainScreenSaverViewController.swift; sourceTree = "<group>"; };
+		1A000005000000000000000B /* PlainScreenSaverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainScreenSaverView.swift; sourceTree = "<group>"; };
 		1A000006000000000000000B /* ScreenSaver.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenSaver.framework; path = System/Library/Frameworks/ScreenSaver.framework; sourceTree = SDKROOT; };
-		1A000007000000000000000B /* PlainSaverExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlainSaverExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A000007000000000000000B /* PlainScreenSaverExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlainScreenSaverExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A00000A000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		1A00000B000000000000000B /* PlainSaver.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlainSaver.entitlements; sourceTree = "<group>"; };
-		1A00000C000000000000000B /* PlainSaver.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlainSaver.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A00000B000000000000000B /* PlainScreenSaver.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlainScreenSaver.entitlements; sourceTree = "<group>"; };
+		1A00000C000000000000000B /* PlainScreenSaver.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlainScreenSaver.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A00000D000000000000000B /* ScreenSaverPrivate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScreenSaverPrivate.h; sourceTree = "<group>"; };
-		1A00000E000000000000000B /* PlainSaverExtension-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PlainSaverExtension-Bridging-Header.h"; sourceTree = "<group>"; };
+		1A00000E000000000000000B /* PlainScreenSaverExtension-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PlainScreenSaverExtension-Bridging-Header.h"; sourceTree = "<group>"; };
 		1A00000F000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		1A000011000000000000000B /* PlainSaverExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlainSaverExtension.entitlements; sourceTree = "<group>"; };
+		1A000011000000000000000B /* PlainScreenSaverExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlainScreenSaverExtension.entitlements; sourceTree = "<group>"; };
 		1A000081000000000000000B /* AppexDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppexDiagnostics.swift; sourceTree = "<group>"; };
 		1A000031000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A000050000000000000000B /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = BuildNumber.xcconfig; sourceTree = "<group>"; };
@@ -91,7 +91,7 @@
 		1A0000A2000000000000000C /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				1A0000A0000000000000000B /* PlainSaverCore.swift */,
+				1A0000A0000000000000000B /* PlainScreenSaverCore.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -100,23 +100,23 @@
 			isa = PBXGroup;
 			children = (
 				1A000050000000000000000B /* BuildNumber.xcconfig */,
-				1A000015000000000000000C /* PlainSaver */,
-				1A000016000000000000000C /* PlainSaverExtension */,
+				1A000015000000000000000C /* PlainScreenSaver */,
+				1A000016000000000000000C /* PlainScreenSaverExtension */,
 				1A000017000000000000000C /* Frameworks */,
 				1A000018000000000000000C /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		1A000015000000000000000C /* PlainSaver */ = {
+		1A000015000000000000000C /* PlainScreenSaver */ = {
 			isa = PBXGroup;
 			children = (
 				1A000065000000000000000C /* Helpers */,
-				1A000001000000000000000B /* PlainSaverApp.swift */,
+				1A000001000000000000000B /* PlainScreenSaverApp.swift */,
 				1A000002000000000000000B /* ContentView.swift */,
 				1A00000A000000000000000B /* Info.plist */,
-				1A00000B000000000000000B /* PlainSaver.entitlements */,
+				1A00000B000000000000000B /* PlainScreenSaver.entitlements */,
 			);
-			path = PlainSaver;
+			path = PlainScreenSaver;
 			sourceTree = "<group>";
 		};
 		1A000065000000000000000C /* Helpers */ = {
@@ -127,22 +127,22 @@
 			path = Helpers;
 			sourceTree = "<group>";
 		};
-		1A000016000000000000000C /* PlainSaverExtension */ = {
+		1A000016000000000000000C /* PlainScreenSaverExtension */ = {
 			isa = PBXGroup;
 			children = (
 				1A000019000000000000000C /* PrivateHeaders */,
-				1A000003000000000000000B /* PlainSaverExtension.swift */,
-				1A000004000000000000000B /* PlainSaverViewController.swift */,
-				1A000005000000000000000B /* PlainSaverView.swift */,
+				1A000003000000000000000B /* PlainScreenSaverExtension.swift */,
+				1A000004000000000000000B /* PlainScreenSaverViewController.swift */,
+				1A000005000000000000000B /* PlainScreenSaverView.swift */,
 				1A0000A1000000000000000B /* SlideShow.swift */,
 				1A0000A2000000000000000C /* Core */,
 				1A000082000000000000000C /* Diagnostics */,
 				1A000031000000000000000B /* Assets.xcassets */,
-				1A00000E000000000000000B /* PlainSaverExtension-Bridging-Header.h */,
+				1A00000E000000000000000B /* PlainScreenSaverExtension-Bridging-Header.h */,
 				1A00000F000000000000000B /* Info.plist */,
-				1A000011000000000000000B /* PlainSaverExtension.entitlements */,
+				1A000011000000000000000B /* PlainScreenSaverExtension.entitlements */,
 			);
-			path = PlainSaverExtension;
+			path = PlainScreenSaverExtension;
 			sourceTree = "<group>";
 		};
 		1A000017000000000000000C /* Frameworks */ = {
@@ -156,8 +156,8 @@
 		1A000018000000000000000C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1A00000C000000000000000B /* PlainSaver.app */,
-				1A000007000000000000000B /* PlainSaverExtension.appex */,
+				1A00000C000000000000000B /* PlainScreenSaver.app */,
+				1A000007000000000000000B /* PlainScreenSaverExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -181,9 +181,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1A000010000000000000000A /* PlainSaverExtension */ = {
+		1A000010000000000000000A /* PlainScreenSaverExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1A00001F000000000000000A /* Build configuration list for PBXNativeTarget "PlainSaverExtension" */;
+			buildConfigurationList = 1A00001F000000000000000A /* Build configuration list for PBXNativeTarget "PlainScreenSaverExtension" */;
 			buildPhases = (
 				1A000020000000000000000A /* Sources */,
 				1A000013000000000000000A /* Frameworks */,
@@ -193,14 +193,14 @@
 			);
 			dependencies = (
 			);
-			name = PlainSaverExtension;
-			productName = PlainSaverExtension;
-			productReference = 1A000007000000000000000B /* PlainSaverExtension.appex */;
+			name = PlainScreenSaverExtension;
+			productName = PlainScreenSaverExtension;
+			productReference = 1A000007000000000000000B /* PlainScreenSaverExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		1A00001A000000000000000A /* PlainSaver */ = {
+		1A00001A000000000000000A /* PlainScreenSaver */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1A00001B000000000000000A /* Build configuration list for PBXNativeTarget "PlainSaver" */;
+			buildConfigurationList = 1A00001B000000000000000A /* Build configuration list for PBXNativeTarget "PlainScreenSaver" */;
 			buildPhases = (
 				1A00001C000000000000000A /* Sources */,
 				1A000012000000000000000A /* Frameworks */,
@@ -212,9 +212,9 @@
 			dependencies = (
 				1A00001E000000000000000A /* PBXTargetDependency */,
 			);
-			name = PlainSaver;
-			productName = PlainSaver;
-			productReference = 1A00000C000000000000000B /* PlainSaver.app */;
+			name = PlainScreenSaver;
+			productName = PlainScreenSaver;
+			productReference = 1A00000C000000000000000B /* PlainScreenSaver.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -235,7 +235,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 1A000022000000000000000A /* Build configuration list for PBXProject "PlainSaver" */;
+			buildConfigurationList = 1A000022000000000000000A /* Build configuration list for PBXProject "PlainScreenSaver" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -248,8 +248,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				1A00001A000000000000000A /* PlainSaver */,
-				1A000010000000000000000A /* PlainSaverExtension */,
+				1A00001A000000000000000A /* PlainScreenSaver */,
+				1A000010000000000000000A /* PlainScreenSaverExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -277,7 +277,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A000001000000000000000A /* PlainSaverApp.swift in Sources */,
+				1A000001000000000000000A /* PlainScreenSaverApp.swift in Sources */,
 				1A000002000000000000000A /* ContentView.swift in Sources */,
 				1A000066000000000000000A /* Logger.swift in Sources */,
 			);
@@ -287,10 +287,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A000003000000000000000A /* PlainSaverExtension.swift in Sources */,
-				1A000004000000000000000A /* PlainSaverViewController.swift in Sources */,
-				1A000005000000000000000A /* PlainSaverView.swift in Sources */,
-				1A0000A0000000000000000A /* PlainSaverCore.swift in Sources */,
+				1A000003000000000000000A /* PlainScreenSaverExtension.swift in Sources */,
+				1A000004000000000000000A /* PlainScreenSaverViewController.swift in Sources */,
+				1A000005000000000000000A /* PlainScreenSaverView.swift in Sources */,
+				1A0000A0000000000000000A /* PlainScreenSaverCore.swift in Sources */,
 				1A0000A1000000000000000A /* SlideShow.swift in Sources */,
 				1A000081000000000000000A /* AppexDiagnostics.swift in Sources */,
 				1A000067000000000000000A /* Logger.swift in Sources */,
@@ -302,7 +302,7 @@
 /* Begin PBXTargetDependency section */
 		1A00001E000000000000000A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1A000010000000000000000A /* PlainSaverExtension */;
+			target = 1A000010000000000000000A /* PlainScreenSaverExtension */;
 			targetProxy = 1A000008000000000000000A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -433,14 +433,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = PlainSaver/PlainSaver.entitlements;
+				CODE_SIGN_ENTITLEMENTS = PlainScreenSaver/PlainScreenSaver.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = 5K5A73CX6M;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PlainSaver/Info.plist;
+				INFOPLIST_FILE = PlainScreenSaver/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -448,7 +448,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainSaver;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainScreenSaver;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -460,14 +460,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = PlainSaver/PlainSaver.entitlements;
+				CODE_SIGN_ENTITLEMENTS = PlainScreenSaver/PlainScreenSaver.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = 5K5A73CX6M;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PlainSaver/Info.plist;
+				INFOPLIST_FILE = PlainScreenSaver/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -475,7 +475,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainSaver;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainScreenSaver;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -485,7 +485,7 @@
 		1A000027000000000000000A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PlainSaverExtension/PlainSaverExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = PlainScreenSaverExtension/PlainScreenSaverExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 5K5A73CX6M;
 				ENABLE_APP_SANDBOX = YES;
@@ -501,8 +501,8 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PlainSaverExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PlainSaver;
+				INFOPLIST_FILE = PlainScreenSaverExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PlainScreenSaver;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -510,11 +510,11 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainSaver.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainScreenSaver.Extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "PlainSaverExtension/PlainSaverExtension-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "PlainScreenSaverExtension/PlainScreenSaverExtension-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -522,7 +522,7 @@
 		1A000028000000000000000A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PlainSaverExtension/PlainSaverExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = PlainScreenSaverExtension/PlainScreenSaverExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 5K5A73CX6M;
 				ENABLE_APP_SANDBOX = YES;
@@ -538,8 +538,8 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PlainSaverExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PlainSaver;
+				INFOPLIST_FILE = PlainScreenSaverExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PlainScreenSaver;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -547,11 +547,11 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainSaver.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuheykoyama.PlainScreenSaver.Extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "PlainSaverExtension/PlainSaverExtension-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "PlainScreenSaverExtension/PlainScreenSaverExtension-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -559,7 +559,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1A00001B000000000000000A /* Build configuration list for PBXNativeTarget "PlainSaver" */ = {
+		1A00001B000000000000000A /* Build configuration list for PBXNativeTarget "PlainScreenSaver" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1A000025000000000000000A /* Debug */,
@@ -568,7 +568,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1A00001F000000000000000A /* Build configuration list for PBXNativeTarget "PlainSaverExtension" */ = {
+		1A00001F000000000000000A /* Build configuration list for PBXNativeTarget "PlainScreenSaverExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1A000027000000000000000A /* Debug */,
@@ -577,7 +577,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1A000022000000000000000A /* Build configuration list for PBXProject "PlainSaver" */ = {
+		1A000022000000000000000A /* Build configuration list for PBXProject "PlainScreenSaver" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1A000023000000000000000A /* Debug */,

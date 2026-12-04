@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 import XCTest
-@testable import PlainSaverCore
+@testable import PlainScreenSaverCore
 
 final class ConfigTests: XCTestCase {
     private func parse(_ json: String) -> SaverConfig? {

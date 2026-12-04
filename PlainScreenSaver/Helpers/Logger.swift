@@ -1,6 +1,6 @@
 //
 //  Logger.swift
-//  PlainSaver
+//  PlainScreenSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -11,11 +11,11 @@ import os.log
 /// Logging configuration shared between the host app and the screensaver extension.
 ///
 /// Open Console.app and filter by:
-///   subsystem == "com.shuheykoyama.PlainSaver"
+///   subsystem == "com.shuheykoyama.PlainScreenSaver"
 /// to see logs from the host app and the appex extension at the same time. Every
 /// log entry's category and PID make it clear which process the line came from.
 enum AppexLog {
-    static let subsystem = "com.shuheykoyama.PlainSaver"
+    static let subsystem = "com.shuheykoyama.PlainScreenSaver"
 
     static func logger(_ category: String) -> Logger {
         Logger(subsystem: subsystem, category: category)

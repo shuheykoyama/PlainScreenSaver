@@ -8,8 +8,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-id=com.shuheykoyama.PlainSaver.Extension
-appex="$HOME/Applications/PlainSaver.app/Contents/PlugIns/PlainSaverExtension.appex"
+id=com.shuheykoyama.PlainScreenSaver.Extension
+appex="$HOME/Applications/PlainScreenSaver.app/Contents/PlugIns/PlainScreenSaverExtension.appex"
 
 # Refuses to go on while a copy outside ~/Applications is registered.
 check_single_copy() {
@@ -24,7 +24,7 @@ check_single_copy() {
 
 check_single_copy
 
-xcodebuild -project PlainSaver.xcodeproj -scheme PlainSaver -configuration Release \
+xcodebuild -project PlainScreenSaver.xcodeproj -scheme PlainScreenSaver -configuration Release \
   -derivedDataPath build -allowProvisioningUpdates -quiet \
   install DSTROOT="$HOME" INSTALL_PATH=/Applications
 

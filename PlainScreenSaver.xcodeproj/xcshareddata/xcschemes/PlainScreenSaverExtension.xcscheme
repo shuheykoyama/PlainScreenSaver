@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1A000010000000000000000A"
-               BuildableName = "PlainSaverExtension.appex"
-               BlueprintName = "PlainSaverExtension"
-               ReferencedContainer = "container:PlainSaver.xcodeproj">
+               BuildableName = "PlainScreenSaverExtension.appex"
+               BlueprintName = "PlainScreenSaverExtension"
+               ReferencedContainer = "container:PlainScreenSaver.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -50,9 +50,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1A000010000000000000000A"
-            BuildableName = "PlainSaverExtension.appex"
-            BlueprintName = "PlainSaverExtension"
-            ReferencedContainer = "container:PlainSaver.xcodeproj">
+            BuildableName = "PlainScreenSaverExtension.appex"
+            BlueprintName = "PlainScreenSaverExtension"
+            ReferencedContainer = "container:PlainScreenSaver.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
    </LaunchAction>

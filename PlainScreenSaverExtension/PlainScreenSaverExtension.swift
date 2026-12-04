@@ -1,12 +1,12 @@
 //
-//  PlainSaverExtension.swift
-//  PlainSaverExtension
+//  PlainScreenSaverExtension.swift
+//  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
 //  Principal class for the screensaver extension. Specified as
 //  NSExtensionPrincipalClass in Info.plist as
-//  `$(PRODUCT_MODULE_NAME).PlainSaverExtension`.
+//  `$(PRODUCT_MODULE_NAME).PlainScreenSaverExtension`.
 //
 //  Following Apple's own screensavers (e.g. Arabesque.appex), this class stays
 //  minimal: it implements only init() and lets the framework drive the lifecycle.
@@ -17,11 +17,11 @@ import ScreenSaver
 
 private let logger = AppexLog.logger("Extension")
 
-@objc(PlainSaverExtension)
-class PlainSaverExtension: ScreenSaverExtension {
+@objc(PlainScreenSaverExtension)
+class PlainScreenSaverExtension: ScreenSaverExtension {
 
     @objc override init() {
-        logger.info("PlainSaverExtension.init() PID=\(ProcessInfo.processInfo.processIdentifier, privacy: .public)")
+        logger.info("PlainScreenSaverExtension.init() PID=\(ProcessInfo.processInfo.processIdentifier, privacy: .public)")
         super.init()
         // When several copies of the extension are registered with pluginkit
         // (an old build in /Applications and a new one in DerivedData), the
@@ -34,6 +34,6 @@ class PlainSaverExtension: ScreenSaverExtension {
 
 
     deinit {
-        logger.info("PlainSaverExtension.deinit")
+        logger.info("PlainScreenSaverExtension.deinit")
     }
 }

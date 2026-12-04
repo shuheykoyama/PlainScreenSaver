@@ -80,6 +80,6 @@ func draw(_ W: Int, _ H: Int) -> CGImage {
     return ctx.makeImage()!
 }
 func save(_ img: CGImage, _ path: String) { try! NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path)) }
-let dir = "PlainSaverExtension/Assets.xcassets/thumbnail.imageset/"
+let dir = "PlainScreenSaverExtension/Assets.xcassets/thumbnail.imageset/"
 save(draw(107, 65), dir + "thumbnail.png")
 save(draw(214, 130), dir + "thumbnail@2x.png")

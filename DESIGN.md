@@ -1,4 +1,4 @@
-# PlainSaver design notes
+# PlainScreenSaver design notes
 
 Background, rationale, measurements and the decision log. `AGENTS.md` holds the rules an agent needs in every session; this file is read when a decision or a number needs its reasons.
 
@@ -11,7 +11,7 @@ The author used ArtSaver, a legacy `.saver`. After unlocking, `legacyScreenSaver
 - https://lists.apple.com/archives/cocoa-dev/2024/Sep/msg00001.html
 - https://developer.apple.com/forums/thread/787444 (FB19204084 and others)
 
-PlainSaver therefore uses the screensaver app extension (`.appex`) that Apple's own screensavers use and Aerial 4 moved to. The extension point is private API and may break in any macOS update; that risk is accepted for a personal tool.
+PlainScreenSaver therefore uses the screensaver app extension (`.appex`) that Apple's own screensavers use and Aerial 4 moved to. The extension point is private API and may break in any macOS update; that risk is accepted for a personal tool.
 
 - https://github.com/AerialScreensaver/Aerial
 - https://github.com/AerialScreensaver/AppexSaverMinimal (README, BACKGROUND.md); the project started from this template (MIT, see `LICENSE-AppexSaverMinimal`)
@@ -30,7 +30,7 @@ Measured in phase 1 (3 runs of ArtSaver, 9 of the template): `legacyScreenSaver`
 From the template's BACKGROUND.md:
 
 - `CFBundlePackageType = XPC!`
-- In `NSExtension`: `NSExtensionPointIdentifier = com.apple.screensaver`, `NSExtensionPointVersion = 1.0`, `NSExtensionPrincipalClass = $(PRODUCT_MODULE_NAME).PlainSaverExtension`
+- In `NSExtension`: `NSExtensionPointIdentifier = com.apple.screensaver`, `NSExtensionPointVersion = 1.0`, `NSExtensionPrincipalClass = $(PRODUCT_MODULE_NAME).PlainScreenSaverExtension`
 - At the root: `NSExtensionContextClass = ScreenSaverExtensionContext` (Aerial crashed on macOS 14/15 without it), `ScreenSaverViewControllerClass`, `SSENeedsAnimationTimer = false`, `SSEHasConfigureSheet = false`
 
 ## Lifecycle on macOS 26.7.3 (measured)
@@ -77,3 +77,4 @@ From the template's BACKGROUND.md:
 - 2026-12-04: `install.sh` refuses to run while another copy of the extension is registered, after reproducing the choice reset.
 - 2026-12-04: The 6.4 MB of AppKit and CoreUI colour transform tables is left alone; it is outside our code.
 - 2026-12-04: Measurement data stays out of the public repository.
+- 2026-12-04: Renamed PlainSaver to PlainScreenSaver (`com.shuheykoyama.PlainScreenSaver`, image folder `~/Pictures/PlainScreenSaver`, repository `PlainScreenSaver`). "ScreenSaver" follows Apple's API names (`ScreenSaver.framework`, `ScreenSaverView`) and the "Screen Saver" label in System Settings. The repository is named after the product, as most macOS app and screensaver repositories on GitHub are.

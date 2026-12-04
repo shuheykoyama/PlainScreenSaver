@@ -1,10 +1,10 @@
 //
-//  PlainSaverView.swift
-//  PlainSaverExtension
+//  PlainScreenSaverView.swift
+//  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
-//  ScreenSaverView for PlainSaver. It draws nothing per frame:
+//  ScreenSaverView for PlainScreenSaver. It draws nothing per frame:
 //  SSENeedsAnimationTimer is false in Info.plist, so animateOneFrame() is not
 //  called on a timer. The image sits in its own sublayer, filled by the
 //  shared SlideShow.
@@ -16,7 +16,7 @@ import QuartzCore
 
 private let logger = AppexLog.logger("View")
 
-final class PlainSaverView: ScreenSaverView {
+final class PlainScreenSaverView: ScreenSaverView {
 
     /// Holds the image. Kept apart from the backing layer, whose contents AppKit owns.
     private let imageLayer: CALayer = {

@@ -1,9 +1,9 @@
 //
-//  PlainSaverCore.swift
-//  PlainSaverExtension
+//  PlainScreenSaverCore.swift
+//  PlainScreenSaverExtension
 //
 //  Logic with no view or file-system state, compiled into the extension and
-//  into the PlainSaverCore Swift package so `swift test` can cover it.
+//  into the PlainScreenSaverCore Swift package so `swift test` can cover it.
 //
 
 import CoreGraphics

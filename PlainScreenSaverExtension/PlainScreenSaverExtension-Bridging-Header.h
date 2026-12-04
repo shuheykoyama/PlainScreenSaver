@@ -1,6 +1,6 @@
 //
-//  PlainSaverExtension-Bridging-Header.h
-//  PlainSaverExtension
+//  PlainScreenSaverExtension-Bridging-Header.h
+//  PlainScreenSaverExtension
 //
 //  Exposes the ScreenSaver framework's undeclared classes to Swift.
 //

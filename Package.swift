@@ -4,10 +4,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "PlainSaverCore",
+    name: "PlainScreenSaverCore",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "PlainSaverCore", path: "PlainSaverExtension/Core"),
-        .testTarget(name: "PlainSaverCoreTests", dependencies: ["PlainSaverCore"], path: "Tests/PlainSaverCoreTests"),
+        .target(name: "PlainScreenSaverCore", path: "PlainScreenSaverExtension/Core"),
+        .testTarget(name: "PlainScreenSaverCoreTests", dependencies: ["PlainScreenSaverCore"], path: "Tests/PlainScreenSaverCoreTests"),
     ]
 )

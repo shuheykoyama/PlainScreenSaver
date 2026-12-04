@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  PlainSaver
+//  PlainScreenSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -12,7 +12,7 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("PlainSaver is chosen in System Settings > Wallpaper > Screen Saver.")
+        Text("PlainScreenSaver is chosen in System Settings > Wallpaper > Screen Saver.")
             .padding(40)
     }
 }

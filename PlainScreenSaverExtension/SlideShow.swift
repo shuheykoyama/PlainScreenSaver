@@ -1,6 +1,6 @@
 //
 //  SlideShow.swift
-//  PlainSaverExtension
+//  PlainScreenSaverExtension
 //
 //  One slide show shared by every view in the process: the folder is read
 //  once per session, each image is decoded once at the largest size any
@@ -18,8 +18,8 @@ private let logger = AppexLog.logger("SlideShow")
 final class SlideShow {
     static let shared = SlideShow()
 
-    private let views = NSHashTable<PlainSaverView>.weakObjects()
-    private let decodeQueue = DispatchQueue(label: "com.shuheykoyama.PlainSaver.decode", qos: .userInitiated)
+    private let views = NSHashTable<PlainScreenSaverView>.weakObjects()
+    private let decodeQueue = DispatchQueue(label: "com.shuheykoyama.PlainScreenSaver.decode", qos: .userInitiated)
 
     // Session state, reset by endSession().
     private var files: [URL] = []
@@ -54,7 +54,7 @@ final class SlideShow {
 
     // MARK: - Views
 
-    func add(_ view: PlainSaverView) {
+    func add(_ view: PlainScreenSaverView) {
         views.add(view)
         if views.allObjects.count == 1 {
             startSession()
@@ -64,7 +64,7 @@ final class SlideShow {
         }
     }
 
-    func remove(_ view: PlainSaverView) {
+    func remove(_ view: PlainScreenSaverView) {
         views.remove(view)
         endSessionIfEmpty()
     }
@@ -149,11 +149,11 @@ final class SlideShow {
 
     // MARK: - Helpers
 
-    /// ~/Pictures/PlainSaver under the real home: NSHomeDirectory() and the
+    /// ~/Pictures/PlainScreenSaver under the real home: NSHomeDirectory() and the
     /// pictures directory API both point into the sandbox container.
     private static func imageFolder() -> URL {
         let home = getpwuid(getuid()).map { String(cString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
-        return URL(fileURLWithPath: home).appendingPathComponent("Pictures/PlainSaver", isDirectory: true)
+        return URL(fileURLWithPath: home).appendingPathComponent("Pictures/PlainScreenSaver", isDirectory: true)
     }
 
     private static func loadConfig(in folder: URL) -> SaverConfig {

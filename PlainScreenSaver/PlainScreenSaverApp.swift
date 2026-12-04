@@ -1,6 +1,6 @@
 //
-//  PlainSaverApp.swift
-//  PlainSaver
+//  PlainScreenSaverApp.swift
+//  PlainScreenSaver
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
 //
@@ -12,7 +12,7 @@
 import SwiftUI
 
 @main
-struct PlainSaverApp: App {
+struct PlainScreenSaverApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

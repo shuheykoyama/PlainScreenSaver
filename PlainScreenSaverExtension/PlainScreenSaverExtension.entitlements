@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<!-- Read the images in ~/Pictures/PlainSaver. -->
+	<!-- Read the images in ~/Pictures/PlainScreenSaver. -->
 	<key>com.apple.security.assets.pictures.read-only</key>
 	<true/>
 	<!-- Apple's own screensavers carry these two lookups. On macOS 27.2 the

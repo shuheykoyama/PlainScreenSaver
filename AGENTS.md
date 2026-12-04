@@ -1,6 +1,6 @@
-# PlainSaver
+# PlainScreenSaver
 
-A macOS screensaver that shows images from `~/Pictures/PlainSaver` and nothing else. It is a screensaver app extension (`.appex`) on Apple's private `com.apple.screensaver` extension point, not a legacy `.saver`, because legacy savers leak memory after unlock. For the author's own Mac only: 16-inch MacBook Pro 2019 (Intel), macOS 26 (Tahoe), three displays. Not distributed. Background, measurements and the decision log are in `DESIGN.md`.
+A macOS screensaver that shows images from `~/Pictures/PlainScreenSaver` and nothing else. It is a screensaver app extension (`.appex`) on Apple's private `com.apple.screensaver` extension point, not a legacy `.saver`, because legacy savers leak memory after unlock. For the author's own Mac only: 16-inch MacBook Pro 2019 (Intel), macOS 26 (Tahoe), three displays. Not distributed. Background, measurements and the decision log are in `DESIGN.md`.
 
 ## Working rules
 
@@ -13,13 +13,13 @@ A macOS screensaver that shows images from `~/Pictures/PlainSaver` and nothing e
 
 ## Commands
 
-- Unit tests (pure logic in `PlainSaverExtension/Core`): `swift test`
-- Compile check: `xcodebuild -project PlainSaver.xcodeproj -scheme PlainSaverExtension -configuration Debug -derivedDataPath build build`
-- Never build the `PlainSaver` app scheme in Debug: Xcode registers every app it builds, which makes a second registered copy of the extension.
+- Unit tests (pure logic in `PlainScreenSaverExtension/Core`): `swift test`
+- Compile check: `xcodebuild -project PlainScreenSaver.xcodeproj -scheme PlainScreenSaverExtension -configuration Debug -derivedDataPath build build`
+- Never build the `PlainScreenSaver` app scheme in Debug: Xcode registers every app it builds, which makes a second registered copy of the extension.
 - Install and register: `scripts/install.sh`, then `killall WallpaperAgent`. The script stops if another copy is registered.
 - Redraw the thumbnail: `swift scripts/thumbnail.swift`
-- Logs: `/usr/bin/log stream --info --predicate 'subsystem == "com.shuheykoyama.PlainSaver"'` (category `SlideShow` for sessions and images)
-- Memory of the running saver: `footprint $(pgrep -x PlainSaverExtension)`
+- Logs: `/usr/bin/log stream --info --predicate 'subsystem == "com.shuheykoyama.PlainScreenSaver"'` (category `SlideShow` for sessions and images)
+- Memory of the running saver: `footprint $(pgrep -x PlainScreenSaverExtension)`
 - Unattended start and stop, only with the screen lock turned off by the author for the test: `open -a ScreenSaverEngine`, then `osascript -e 'tell application "System Events" to stop current screen saver'`. Never `killall ScreenSaverEngine`: loginwindow keeps thinking the saver runs and refuses the next start.
 
 ## Requirements
@@ -27,7 +27,7 @@ A macOS screensaver that shows images from `~/Pictures/PlainSaver` and nothing e
 - Show the image with aspect fill, centred, no black bars. No effects: no transitions, zoom or overlays.
 - Run as a normal macOS screensaver, so "require password after screensaver" works; chosen in System Settings > Wallpaper > Screen Saver.
 - Same image on every display.
-- Images: every file ImageIO can read in `~/Pictures/PlainSaver`, skipping hidden and non-image files. The folder is read once per start.
+- Images: every file ImageIO can read in `~/Pictures/PlainScreenSaver`, skipping hidden and non-image files. The folder is read once per start.
 - `config.json` in the same folder: `{"mode": "random" | "sequential", "interval": seconds}`. Missing file: `random`, `0`.
   - `random`: a random image per start; with `interval > 0`, a new random image each interval, never the previous one.
   - `sequential`: start at the first image in Finder order (`localizedStandardCompare`) and advance each interval; no saved position.
