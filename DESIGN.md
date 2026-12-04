@@ -6,12 +6,12 @@ Raw measurement data (logs, CSVs, test scripts) lives in `docs/` on the author's
 
 ## Why an app extension
 
-The author used ArtSaver, a legacy `.saver`. After unlocking, `legacyScreenSaver` kept about 1 GB. Since Sonoma, legacy screensaver views are never released and pile up, so `legacyScreenSaver` (Wallpaper) keeps MB to GB of memory after the saver stops.
+The author used ArtSaver, a legacy `.saver`. After unlocking, `legacyScreenSaver` kept about 1 GB. Since Sonoma, legacy screen saver views are never released and pile up, so `legacyScreenSaver` (Wallpaper) keeps MB to GB of memory after the saver stops.
 
 - https://lists.apple.com/archives/cocoa-dev/2024/Sep/msg00001.html
 - https://developer.apple.com/forums/thread/787444 (FB19204084 and others)
 
-PlainScreenSaver therefore uses the screensaver app extension (`.appex`) that Apple's own screensavers use and Aerial 4 moved to. The extension point is private API and may break in any macOS update; that risk is accepted for a personal tool.
+PlainScreenSaver therefore uses the screen saver app extension (`.appex`) that Apple's own screen savers use and Aerial 4 moved to. The extension point is private API and may break in any macOS update; that risk is accepted for a personal tool.
 
 - https://github.com/AerialScreensaver/Aerial
 - https://github.com/AerialScreensaver/AppexSaverMinimal (README, BACKGROUND.md); the project started from this template (MIT, see `LICENSE-AppexSaverMinimal`)
@@ -50,11 +50,11 @@ From the template's BACKGROUND.md:
 - Cost: about 80 ms CPU per decode for 1536x1024; a 60 s interval averages about 0.1% of one core.
 - Baseline footprint without an image is about 12 MB. About 6.4 MB of it is ColorSync transform tables (352 KB x 18 for three displays) held by AppKit and CoreUI caches; they appear for any window, with or without our content, and cannot be removed from our code. CoreGraphics also keeps decoded pixels in its image cache, but as purgeable (volatile) memory that does not count.
 
-## Registration and the screensaver choice
+## Registration and the screen saver choice
 
 - Xcode registers every macOS app it builds with LaunchServices (`lsregister -f -R -trusted`, swift-build `ProductPostprocessingTaskProducer.swift`, `addAppProductRegistrationTasks`), and that registers the embedded extension. No build setting turns this off, so `scripts/install.sh` builds Release with the install action straight into `~/Applications`, and Debug checks build only the extension scheme.
 - The choice is stored in `~/Library/Application Support/com.apple.wallpaper/Store/Index.plist` as the extension's file path. Reproduced: when the chosen copy is unregistered while another copy with the same bundle ID is registered, a `WallpaperAgent` restart resets the choice to the default. Without a second copy the choice survives unregistering, reinstalling, sleep and `WallpaperAgent` restarts.
-- System Settings lists screensavers from the `WallpaperAgent` view-model cache (`$(getconf DARWIN_USER_CACHE_DIR)com.apple.wallpaper.agent/com.apple.wallpaper.view-model-cache/extension-com.apple.wallpaper.extension.legacy-screenSaver`) with thumbnails under `com.apple.wallpaper.extension.legacy/com.apple.wallpaper.legacy.thumbnails/`. A new thumbnail shows only after those entries are deleted and `WallpaperAgent` restarts.
+- System Settings lists screen savers from the `WallpaperAgent` view-model cache (`$(getconf DARWIN_USER_CACHE_DIR)com.apple.wallpaper.agent/com.apple.wallpaper.view-model-cache/extension-com.apple.wallpaper.extension.legacy-screenSaver`) with thumbnails under `com.apple.wallpaper.extension.legacy/com.apple.wallpaper.legacy.thumbnails/`. A new thumbnail shows only after those entries are deleted and `WallpaperAgent` restarts.
 
 ## Test results (phases 1 to 4, 2026-12-04)
 
@@ -77,4 +77,4 @@ From the template's BACKGROUND.md:
 - 2026-12-04: `install.sh` refuses to run while another copy of the extension is registered, after reproducing the choice reset.
 - 2026-12-04: The 6.4 MB of AppKit and CoreUI colour transform tables is left alone; it is outside our code.
 - 2026-12-04: Measurement data stays out of the public repository.
-- 2026-12-04: Renamed PlainSaver to PlainScreenSaver (`com.shuheykoyama.PlainScreenSaver`, image folder `~/Pictures/PlainScreenSaver`, repository `PlainScreenSaver`). "ScreenSaver" follows Apple's API names (`ScreenSaver.framework`, `ScreenSaverView`) and the "Screen Saver" label in System Settings. The repository is named after the product, as most macOS app and screensaver repositories on GitHub are.
+- 2026-12-04: Renamed PlainSaver to PlainScreenSaver (`com.shuheykoyama.PlainScreenSaver`, image folder `~/Pictures/PlainScreenSaver`, repository `PlainScreenSaver`). "ScreenSaver" follows Apple's API names (`ScreenSaver.framework`, `ScreenSaverView`) and the "Screen Saver" label in System Settings. The repository is named after the product, as most macOS app and screen saver repositories on GitHub are.

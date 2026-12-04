@@ -1,6 +1,6 @@
 # PlainScreenSaver
 
-A macOS screensaver that shows images from `~/Pictures/PlainScreenSaver` and nothing else. It is a screensaver app extension (`.appex`) on Apple's private `com.apple.screensaver` extension point, not a legacy `.saver`, because legacy savers leak memory after unlock. For the author's own Mac only: 16-inch MacBook Pro 2019 (Intel), macOS 26 (Tahoe), three displays. Not distributed. Background, measurements and the decision log are in `DESIGN.md`.
+A macOS screen saver that shows images from `~/Pictures/PlainScreenSaver` and nothing else. It is a screen saver app extension (`.appex`) on Apple's private `com.apple.screensaver` extension point, not a legacy `.saver`, because legacy savers leak memory after unlock. For the author's own Mac only: 16-inch MacBook Pro 2019 (Intel), macOS 26 (Tahoe), three displays. Not distributed. Background, measurements and the decision log are in `DESIGN.md`.
 
 ## Working rules
 
@@ -8,7 +8,7 @@ A macOS screensaver that shows images from `~/Pictures/PlainScreenSaver` and not
 - Performance comes first: minimal memory and CPU while showing and after unlock. Back claims with measurements (`footprint`, `ps`, `heap`), not guesses.
 - Check facts against primary sources (Apple docs, SDK headers, system bundle Info.plists, measurements on this Mac) and cite them. Label anything unverified.
 - Ask the author before changing the spec, running `pluginkit -r`, changing system settings, or deleting files outside the repository.
-- Only the author can select the screensaver in System Settings, unlock, or type the password. Give them exact steps and what to watch for.
+- Only the author can select the screen saver in System Settings, unlock, or type the password. Give them exact steps and what to watch for.
 - Add a dated entry to the decision log in `DESIGN.md` when the implementation departs from the spec or a design choice changes.
 
 ## Commands
@@ -27,7 +27,7 @@ A macOS screensaver that shows images from `~/Pictures/PlainScreenSaver` and not
 ## Requirements
 
 - Show the image with aspect fill, centred, no black bars. No effects: no transitions, zoom or overlays.
-- Run as a normal macOS screensaver, so "require password after screensaver" works; chosen in System Settings > Wallpaper > Screen Saver.
+- Run as a normal macOS screen saver, so "require password after screen saver" works; chosen in System Settings > Wallpaper > Screen Saver.
 - Same image on every display.
 - Images: every file ImageIO can read in `~/Pictures/PlainScreenSaver`, skipping hidden and non-image files. The folder is read once per start.
 - `config.json` in the same folder: `{"mode": "random" | "sequential", "interval": seconds}`. Missing file: `random`, `0`.
