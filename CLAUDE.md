@@ -88,6 +88,8 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - **プロセス**: macOS 26 では、表示のたびに新しいプロセスが起動し、解除後はたいてい数秒で終了する。27.2 では WallpaperAgent がプロセスを残して再利用するという報告があるため、OS の更新に備えて解放処理は残す。**全ビューが解放された時点で共有キャッシュも空にする**（参照カウントで管理）。
   - フェーズ 4 で、解除後にプロセスが残る回があった（自動テストで 10 回中 3 回）。そのとき、ビューにはウィンドウが外れる通知も `stopAnimation()` も来ず、次の起動まで（3 分以上）画像を持ったまま残った。対策として `didstop` で全ビューを外す（下記）。
   - ディスプレイの抜き差しのたびに、ホストはプロセスごと作り直して表示し直す。
+  - 26 でも、残ったプロセスが次の起動で再利用されることがある（2026-12-04 に 1 回確認）。`didstop` でビューの状態を戻しているので、再利用されても正しく始め直せた。
+- **プロセスの土台のメモリ**: 画像なしで約 12 MB。うち約 6.4 MB は AppKit / CoreUI のキャッシュが持つ ColorSync の色変換テーブル（352 KB × 18、ディスプレイ 3 枚分）で、画像や色指定とは関係なく、ウィンドウを出すだけで作られる。こちらのコードからは消せない。CoreGraphics の画像キャッシュにもデコード済みの画素が残るが、purgeable（volatile）で物理メモリは使わない。
 - **インスタンスの区別**: 拡張のプロセスの PPID はすべて 1（launchd）で、親プロセスでは区別できない。生きている期間（システム設定を開いている間か、ScreenSaverEngine が動いている間か）、`isPreview`、ビューのサイズで区別する。
 - `exit(0)` は使わない。
 - 分散通知 `com.apple.screensaver.didstop` を受けたら、全ビューから画像を外してセッションを終える（ビューの状態も戻すので、再利用されても通常の開始処理で始め直せる）。26 では、残ったプロセスにもこの通知は届き、外したあとの footprint は 18 MB → 12 MB になった。
@@ -136,7 +138,7 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
   - Xcode は macOS のアプリをビルドすると必ず LaunchServices に登録し（`lsregister -f -R -trusted`）、それで中の拡張も登録される。止めるビルド設定はない（swift-build の `ProductPostprocessingTaskProducer.swift`、`addAppProductRegistrationTasks`。2026-12-04 に実機でも確認）。
   - そのため、確認用の Debug ビルドは拡張のスキーム（`PlainSaverExtension`）だけをビルドする。拡張だけなら登録されない。ホストアプリを Debug でビルドすると、その場所も登録されてしまう。
   - 理由 1: 同じ拡張が複数の場所に登録されていると、意図しないコピーが読み込まれて黒画面になることがある（AppexSaverMinimal の README）。
-  - 理由 2: フェーズ 1 で、Debug の登録を外して WallpaperAgent を再起動したあと、スクリーンセーバーの選択が既定に戻った。登録先を 1 か所に固定しておけば起きにくいと考える（推測）。
+  - 理由 2: 選ばれているコピーの登録が外れ、同じ bundle ID の別のコピーが登録されている状態で WallpaperAgent が起動し直すと、スクリーンセーバーの選択が既定に戻る（2026-12-04 に再現。別のコピーがなければ保たれる）。`install.sh` は、`~/Applications` 以外のコピーが登録されていると、入れ直しの前後で止まる。
 - 登録は `pluginkit -a <appex>`、確認は `pluginkit -m -v -D -A -i <bundle id>`。読み込まれたバンドルのパスをログに出す。
 - リビルド後は `killall WallpaperAgent` を実行し、システム設定を開き直す（AppexSaverMinimal の README / BACKGROUND.md より）。選択が外れていないかも確認する。
 - 署名は作者の Apple ID（Personal Team、Team ID `5K5A73CX6M`）による自動署名。これで登録と読み込みができることを確認した（フェーズ 1）。
@@ -186,12 +188,12 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 画像のケース（EXIF 回転、縦長、横長、巨大、壊れたファイル、空のフォルダ、不正な config.json、隠しファイル、画像以外）→ すべて期待どおり。
 - 10 回連続の起動と解除、パスワード入力での解除、スリープからの復帰、外部ディスプレイの抜き差し → 問題なし。
 - 選択は、同じパスへの入れ直し、WallpaperAgent の再起動、スリープ、登録を外す（+ WallpaperAgent の再起動）のどれでも保たれた。
+- 選択は `~/Library/Application Support/com.apple.wallpaper/Store/Index.plist` に、拡張の**ファイルパス**（`module.relative`）で保存される。既定に戻る条件は §4.8 の理由 2（再現済み）。
+- 表示中の MALLOC_MEDIUM 約 6.4 MB の正体は、AppKit / CoreUI の色変換テーブル（§4.3）。
 - 起動と解除は、画面ロックを一時的に切れば `open -a ScreenSaverEngine` と `osascript -e 'tell application "System Events" to stop current screen saver'` で自動化できる。`killall ScreenSaverEngine` は loginwindow が「動作中」のまま残って次の起動を拒むので使わない。
 
 残っているもの:
 
-- フェーズ 1 で選択が既定に戻った原因。フェーズ 4 で、`pluginkit -r` も WallpaperAgent の再起動も原因ではないと分かった。フェーズ 1 との違いは、同じ bundle ID の拡張が 2 か所に登録されていたことと、直後にシステム設定を開いたこと（推測。今の運用では登録が 1 か所なので起きない）。
-  - 分かっていること: 選択は `~/Library/Application Support/com.apple.wallpaper/Store/Index.plist` に、拡張の**ファイルパス**（`module.relative`）で保存される。`install.sh` で同じパスに入れ直し、WallpaperAgent を再起動しても、選択は保たれた（2026-12-04、1 回）。
 - 再起動のあとも選択が保たれるか（作者の都合のよいときに確認する）。
 
 ## 7. 決定ログ
@@ -208,3 +210,5 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 2026-12-04: `config.json` が不正なとき（JSON でない、未知の mode、負や文字列の interval）は既定値（random / 0）を使いエラーをログに出す。キーが欠けているだけなら、その項目だけ既定値。画像が 1 枚ならタイマーを作らない（仕様に定めがなかったため、作者に報告のうえこの扱いにした）。
 - 2026-12-04: レイヤーには CGImage ではなく IOSurface を渡す。Core Animation のコピーがなくなり、表示中のメモリが画像 1 枚分減るため（§4.4）。
 - 2026-12-04: `com.apple.screensaver.didstop` を解放の予備ではなく正式なきっかけとして扱う。macOS 26 で、解除後に何の通知もなく残るプロセスが画像を持ち続けたため（§4.3）。
+- 2026-12-04: `install.sh` は、同じ bundle ID のコピーが `~/Applications` 以外にも登録されていたら止まる。選択が既定に戻る条件を再現で特定したため（§4.8）。
+- 2026-12-04: 表示中の MALLOC_MEDIUM 約 6.4 MB（AppKit / CoreUI の色変換テーブル）は対処しない。画像と無関係にウィンドウを出すだけで作られ、こちらのコードから消す手段がないため（§4.3）。
