@@ -85,10 +85,12 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - **開始**: `viewDidMoveToWindow()` でウィンドウが付き、かつ bounds が 0 でなくなった時点で読み込みと表示を始める。サイズの確定は `setFrameSize` や `layout` で拾う。`startAnimation()` も開始のきっかけとして扱い、何度呼ばれても問題ない（冪等な）作りにする。26 でも `startAnimation()` は 1 回の表示で複数回呼ばれた。
 - **終了**: `stopAnimation()` は、解放されるビューには呼ばれない。ウィンドウが nil になる `viewDidMoveToWindow()` と `stopAnimation()` の**どちらが来ても**、タイマー、オブザーバ、画像参照をすべて解放する。26 ではどちらも来ないまま、プロセスごと終了した。
 - **0×0 のインスタンス**: システム設定の画面が持つインスタンスは、最後までサイズ 0 のまま。何もしない（デコードしない）。26 ではシステム設定を開くと拡張のプロセスが 2 つ起動し、閉じると終了した。
-- **プロセス**: macOS 26 では、表示のたびに新しいプロセスが起動し、解除後に終了する（13 回中、解除後に残ったのは Debug の 1 回だけで、約 67 秒、15 MB）。27.2 では WallpaperAgent がプロセスを残して再利用するという報告があるため、OS の更新に備えて解放処理は残す。**全ビューが解放された時点で共有キャッシュも空にする**（参照カウントで管理）。
+- **プロセス**: macOS 26 では、表示のたびに新しいプロセスが起動し、解除後はたいてい数秒で終了する。27.2 では WallpaperAgent がプロセスを残して再利用するという報告があるため、OS の更新に備えて解放処理は残す。**全ビューが解放された時点で共有キャッシュも空にする**（参照カウントで管理）。
+  - フェーズ 4 で、解除後にプロセスが残る回があった（自動テストで 10 回中 3 回）。そのとき、ビューにはウィンドウが外れる通知も `stopAnimation()` も来ず、次の起動まで（3 分以上）画像を持ったまま残った。対策として `didstop` で全ビューを外す（下記）。
+  - ディスプレイの抜き差しのたびに、ホストはプロセスごと作り直して表示し直す。
 - **インスタンスの区別**: 拡張のプロセスの PPID はすべて 1（launchd）で、親プロセスでは区別できない。生きている期間（システム設定を開いている間か、ScreenSaverEngine が動いている間か）、`isPreview`、ビューのサイズで区別する。
 - `exit(0)` は使わない。
-- 分散通知 `com.apple.screensaver.willstop` / `didstop` は、ログを取るためと、解放の予備のきっかけとしてのみ使う。26 でも届くことを確認した。
+- 分散通知 `com.apple.screensaver.didstop` を受けたら、全ビューから画像を外してセッションを終える（ビューの状態も戻すので、再利用されても通常の開始処理で始め直せる）。26 では、残ったプロセスにもこの通知は届き、外したあとの footprint は 18 MB → 12 MB になった。
 
 ### 4.4 描画
 
@@ -96,6 +98,7 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
   - `contentsGravity = .resizeAspectFill`
   - `masksToBounds = true`
   - `contentsScale = window.backingScaleFactor`
+- `contents` には CGImage ではなく **IOSurface**（BGRA、元画像の色空間を `kIOSurfaceColorSpace` で付ける）を渡す。CGImage だと Core Animation が自前のコピーを持ち、画像 1 枚分のメモリが余計にかかる（フェーズ 4 で計測。1536×1024 で 24 MB → 18 MB）。
 - 画像を差し替えるときは `CATransaction.setDisableActions(true)` で暗黙アニメーションを止める。
 - `animateOneFrame` での描画はしない。
 
@@ -178,12 +181,18 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 
 - 拡張から `~/Pictures` を読めるか → 読めた（§4.7）。
 
+フェーズ 4 で解消したもの（2026-12-04、データは `docs/phase4/`）:
+
+- 画像のケース（EXIF 回転、縦長、横長、巨大、壊れたファイル、空のフォルダ、不正な config.json、隠しファイル、画像以外）→ すべて期待どおり。
+- 10 回連続の起動と解除、パスワード入力での解除、スリープからの復帰、外部ディスプレイの抜き差し → 問題なし。
+- 選択は、同じパスへの入れ直し、WallpaperAgent の再起動、スリープ、登録を外す（+ WallpaperAgent の再起動）のどれでも保たれた。
+- 起動と解除は、画面ロックを一時的に切れば `open -a ScreenSaverEngine` と `osascript -e 'tell application "System Events" to stop current screen saver'` で自動化できる。`killall ScreenSaverEngine` は loginwindow が「動作中」のまま残って次の起動を拒むので使わない。
+
 残っているもの:
 
-- スクリーンセーバーの選択が既定に戻ったきっかけ（`pluginkit -r` か、WallpaperAgent の再起動か）と、再起動・スリープ復帰のあとも選択が保たれるか（フェーズ 4）。
+- フェーズ 1 で選択が既定に戻った原因。フェーズ 4 で、`pluginkit -r` も WallpaperAgent の再起動も原因ではないと分かった。フェーズ 1 との違いは、同じ bundle ID の拡張が 2 か所に登録されていたことと、直後にシステム設定を開いたこと（推測。今の運用では登録が 1 か所なので起きない）。
   - 分かっていること: 選択は `~/Library/Application Support/com.apple.wallpaper/Store/Index.plist` に、拡張の**ファイルパス**（`module.relative`）で保存される。`install.sh` で同じパスに入れ直し、WallpaperAgent を再起動しても、選択は保たれた（2026-12-04、1 回）。
-  - 推測: 選ばれているパスの登録が外れると既定に戻る。
-- スリープからの復帰、ディスプレイの抜き差し（フェーズ 4）。
+- 再起動のあとも選択が保たれるか（作者の都合のよいときに確認する）。
 
 ## 7. 決定ログ
 
@@ -196,3 +205,6 @@ AppexSaverMinimal の BACKGROUND.md の記載に基づく。
 - 2026-12-04: プロダクト名は PlainSaver（bundle ID `com.shuheykoyama.PlainSaver`）、画像フォルダは `~/Pictures/PlainSaver`。
 - 2026-12-04: テンプレートの登録用ビルドフェーズは削除し、`scripts/install.sh` で登録する。Xcode がビルドしたアプリを必ず LaunchServices に登録するため、ビルドフェーズを Release に限っても、ビルドした場所が登録されてしまう（§4.8）。
 - 2026-12-04: フェーズ 2 で第 1 案（entitlement + `~/Pictures/PlainSaver`）が読めたため、これを採用する。パスは `getpwuid` のホームから組み立てる（§4.7）。
+- 2026-12-04: `config.json` が不正なとき（JSON でない、未知の mode、負や文字列の interval）は既定値（random / 0）を使いエラーをログに出す。キーが欠けているだけなら、その項目だけ既定値。画像が 1 枚ならタイマーを作らない（仕様に定めがなかったため、作者に報告のうえこの扱いにした）。
+- 2026-12-04: レイヤーには CGImage ではなく IOSurface を渡す。Core Animation のコピーがなくなり、表示中のメモリが画像 1 枚分減るため（§4.4）。
+- 2026-12-04: `com.apple.screensaver.didstop` を解放の予備ではなく正式なきっかけとして扱う。macOS 26 で、解除後に何の通知もなく残るプロセスが画像を持ち続けたため（§4.3）。
