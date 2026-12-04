@@ -1,6 +1,8 @@
 # PlainScreenSaver
 
-<img src=".github/thumbnail.png" width="428" alt="PlainScreenSaver thumbnail: a campfire on a forest riverbank, framed by corner crop marks">
+<p align="center">
+  <img src=".github/thumbnail.png" width="428" alt="PlainScreenSaver thumbnail: a campfire on a forest riverbank, framed by corner crop marks">
+</p>
 
 A macOS screensaver that shows your own images full screen, with nothing else: no transitions, no zoom, no clock. It is built as a screensaver app extension instead of a legacy `.saver`, so it does not leave hundreds of megabytes behind in `legacyScreenSaver` after you unlock.
 
