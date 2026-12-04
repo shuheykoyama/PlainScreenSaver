@@ -1,10 +1,12 @@
-# PlainScreenSaver
+<h1 align="center">PlainScreenSaver</h1>
 
-[![Platform: macOS 26+](https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple)](#requirements)
-[![Swift 5](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](https://www.swift.org)
-[![License: MIT](https://img.shields.io/github/license/shuheykoyama/PlainScreenSaver)](LICENSE)
+<p align="center">
+  <a href="#requirements"><img src="https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple" alt="Platform: macOS 26+"></a>
+  <a href="https://www.swift.org"><img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&amp;logoColor=white" alt="Swift 5"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/shuheykoyama/PlainScreenSaver" alt="License: MIT"></a>
+</p>
 
-A macOS screen saver that fills every display with your own images, and does nothing else.
+<p align="center">A macOS screen saver that fills every display with your own images, and does nothing else.</p>
 
 <p align="center">
   <img src=".github/thumbnail.png" width="428" alt="PlainScreenSaver thumbnail: a campfire on a forest riverbank, framed by corner crop marks">
