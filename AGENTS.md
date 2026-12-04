@@ -16,9 +16,11 @@ A macOS screensaver that shows images from `~/Pictures/PlainScreenSaver` and not
 - Unit tests (pure logic in `PlainScreenSaverExtension/Core`): `swift test`
 - Compile check: `xcodebuild -project PlainScreenSaver.xcodeproj -scheme PlainScreenSaverExtension -configuration Debug -derivedDataPath build build`
 - Never build the `PlainScreenSaver` app scheme in Debug: Xcode registers every app it builds, which makes a second registered copy of the extension.
-- Install and register: `scripts/install.sh`, then `killall WallpaperAgent`. The script stops if another copy is registered.
+- Install and register: `scripts/install.sh`, then `killall WallpaperAgent`. The script stops if another copy is registered or no signing team is set.
+- Signing team and bundle ID prefix live in the untracked `Local.xcconfig` (see `Config.xcconfig`); never write them into the project file or the code.
 - Redraw the thumbnail: `swift scripts/thumbnail.swift`
-- Logs: `/usr/bin/log stream --info --predicate 'subsystem == "com.shuheykoyama.PlainScreenSaver"'` (category `SlideShow` for sessions and images)
+- Logs: `/usr/bin/log stream --info --predicate 'subsystem ENDSWITH ".PlainScreenSaver"'` (category `SlideShow` for sessions and images)
+- After moving or renaming the repository folder, run `swift package reset` once; the SwiftPM cache keeps absolute paths.
 - Memory of the running saver: `footprint $(pgrep -x PlainScreenSaverExtension)`
 - Unattended start and stop, only with the screen lock turned off by the author for the test: `open -a ScreenSaverEngine`, then `osascript -e 'tell application "System Events" to stop current screen saver'`. Never `killall ScreenSaverEngine`: loginwindow keeps thinking the saver runs and refuses the next start.
 

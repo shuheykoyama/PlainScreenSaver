@@ -8,7 +8,18 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-id=com.shuheykoyama.PlainScreenSaver.Extension
+# Signing team and bundle ID come from Config.xcconfig and Local.xcconfig.
+setting() {
+  xcodebuild -project PlainScreenSaver.xcodeproj -target PlainScreenSaverExtension -configuration Release \
+    -showBuildSettings 2>/dev/null | awk -v key="$1" '$1 == key && $2 == "=" {print $3; exit}'
+}
+if [ -z "$(setting DEVELOPMENT_TEAM)" ]; then
+  echo "error: no signing team. Create Local.xcconfig next to Config.xcconfig with:" >&2
+  echo "  DEVELOPMENT_TEAM = <your Team ID>" >&2
+  echo "  BUNDLE_ID_PREFIX = <a reverse-DNS prefix you own, e.g. com.yourname>" >&2
+  exit 1
+fi
+id=$(setting PRODUCT_BUNDLE_IDENTIFIER)
 appex="$HOME/Applications/PlainScreenSaver.app/Contents/PlugIns/PlainScreenSaverExtension.appex"
 
 # Refuses to go on while a copy outside ~/Applications is registered.

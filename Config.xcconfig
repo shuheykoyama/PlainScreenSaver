@@ -1,0 +1,8 @@
+// Build settings shared by both targets.
+// Put your own signing team and bundle ID prefix in Local.xcconfig next to
+// this file; it is not tracked, and its values override these. See README.
+CURRENT_PROJECT_VERSION = 1
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"

@@ -6,3 +6,4 @@ xcuserdata/
 *.xcbkptlist
 /build/
 /docs/
+/Local.xcconfig

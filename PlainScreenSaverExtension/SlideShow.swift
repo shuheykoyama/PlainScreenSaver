@@ -19,7 +19,7 @@ final class SlideShow {
     static let shared = SlideShow()
 
     private let views = NSHashTable<PlainScreenSaverView>.weakObjects()
-    private let decodeQueue = DispatchQueue(label: "com.shuheykoyama.PlainScreenSaver.decode", qos: .userInitiated)
+    private let decodeQueue = DispatchQueue(label: "PlainScreenSaver.decode", qos: .userInitiated)
 
     // Session state, reset by endSession().
     private var files: [URL] = []
