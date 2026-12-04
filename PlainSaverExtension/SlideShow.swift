@@ -31,7 +31,26 @@ final class SlideShow {
     /// finishes late cannot overwrite a newer image or outlive the session.
     private var generation = 0
 
-    private init() {}
+    private init() {
+        // Measured on macOS 26: after an unlock the host sometimes leaves the
+        // process alive without detaching or stopping its views, so nothing
+        // above ever runs. The system-wide stop notification still arrives.
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("com.apple.screensaver.didstop"), object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.stopAll()
+        }
+    }
+
+    /// Detaches every view and ends the session. A view that the host starts
+    /// again later registers afresh through its usual start path.
+    private func stopAll() {
+        let attached = views.allObjects
+        views.removeAllObjects()
+        attached.forEach { $0.detach() }
+        endSessionIfEmpty()
+        logger.notice("screensaver did stop: detached \(attached.count) views")
+    }
 
     // MARK: - Views
 

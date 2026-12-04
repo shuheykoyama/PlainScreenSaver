@@ -93,8 +93,14 @@ final class PlainSaverView: ScreenSaverView {
 
     private func stop() {
         guard isShowing else { return }
-        isShowing = false
         SlideShow.shared.remove(self)
+        detach()
+    }
+
+    /// Drops the image and the sublayer without telling the SlideShow; it
+    /// calls this itself when the screensaver stops.
+    func detach() {
+        isShowing = false
         display(nil)
         imageLayer.removeFromSuperlayer()
     }
