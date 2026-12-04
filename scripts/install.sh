@@ -9,16 +9,42 @@ set -eu
 cd "$(dirname "$0")/.."
 
 # Signing team and bundle ID come from Config.xcconfig and Local.xcconfig.
+settings=$(xcodebuild -project PlainScreenSaver.xcodeproj -target PlainScreenSaverExtension \
+  -configuration Release -showBuildSettings 2>/dev/null)
 setting() {
-  xcodebuild -project PlainScreenSaver.xcodeproj -target PlainScreenSaverExtension -configuration Release \
-    -showBuildSettings 2>/dev/null | awk -v key="$1" '$1 == key && $2 == "=" {print $3; exit}'
+  printf '%s\n' "$settings" | awk -v key="$1" '$1 == key && $2 == "=" {print $3; exit}'
 }
-if [ -z "$(setting DEVELOPMENT_TEAM)" ]; then
-  echo "error: no signing team. Create Local.xcconfig next to Config.xcconfig with:" >&2
+
+# Team IDs of the "Apple Development" certificates in the keychain: the
+# certificate subject carries the team as its Organizational Unit (OU).
+keychain_teams() {
+  dir=$(mktemp -d)
+  # Split the PEM stream into one file per certificate.
+  security find-certificate -a -c "Apple Development" -p 2>/dev/null |
+    awk -v dir="$dir" '/BEGIN CERT/ {n++} {print > (dir "/" n ".pem")}'
+  for pem in "$dir"/*.pem; do
+    [ -f "$pem" ] || continue
+    openssl x509 -noout -subject -in "$pem" 2>/dev/null | sed -n 's/.*OU *= *\([A-Z0-9]*\).*/\1/p'
+  done | sort -u
+  rm -rf "$dir"
+}
+
+needs_setup() {
+  echo "error: $1" >&2
+  echo "Create Local.xcconfig next to Config.xcconfig with:" >&2
   echo "  DEVELOPMENT_TEAM = <your Team ID>" >&2
-  echo "  BUNDLE_ID_PREFIX = <a reverse-DNS prefix you own, e.g. com.yourname>" >&2
+  echo "  BUNDLE_ID_PREFIX = <a reverse-DNS prefix of your own, e.g. com.yourname>" >&2
+  teams=$(keychain_teams)
+  if [ -n "$teams" ]; then
+    echo "Team IDs found in your keychain:" >&2
+    echo "$teams" | sed 's/^/  /' >&2
+  fi
   exit 1
-fi
+}
+
+[ -n "$(setting DEVELOPMENT_TEAM)" ] || needs_setup "no signing team is set."
+# App IDs are unique across Apple, so the placeholder prefix is almost certainly taken.
+[ "$(setting BUNDLE_ID_PREFIX)" != "com.example" ] || needs_setup "the bundle ID prefix is still com.example."
 id=$(setting PRODUCT_BUNDLE_IDENTIFIER)
 appex="$HOME/Applications/PlainScreenSaver.app/Contents/PlugIns/PlainScreenSaverExtension.appex"
 

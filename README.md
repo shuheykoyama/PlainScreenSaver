@@ -42,7 +42,7 @@ This uses Apple's private `com.apple.screensaver` extension point, which may bre
    BUNDLE_ID_PREFIX = com.yourname
    ```
 
-   Your Team ID is the Organizational Unit of your "Apple Development" certificate in Keychain Access (Xcode creates the certificate once you add your account).
+   The prefix must be one nobody else has registered, because bundle IDs are unique across Apple. If you run `scripts/install.sh` without this file, it stops and lists the Team IDs of the "Apple Development" certificates in your keychain (Xcode creates one once you add your account).
 3. Build, install to `~/Applications` and register the extension:
 
    ```sh
