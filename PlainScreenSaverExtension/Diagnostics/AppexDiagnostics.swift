@@ -3,6 +3,7 @@
 //  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
+//  Modifications copyright © 2026 shuheykoyama. Licensed under the MIT License.
 //
 //  DEBUG-only instrumentation used to document the screensaver extension
 //  lifecycle: process identity and lifetime, window geometry as the host sizes

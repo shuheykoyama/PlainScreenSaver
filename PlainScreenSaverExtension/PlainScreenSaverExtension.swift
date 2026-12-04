@@ -3,6 +3,7 @@
 //  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
+//  Modifications copyright © 2026 shuheykoyama. Licensed under the MIT License.
 //
 //  Principal class for the screensaver extension. Specified as
 //  NSExtensionPrincipalClass in Info.plist as

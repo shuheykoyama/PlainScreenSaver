@@ -19,7 +19,7 @@ This is a personal project, tested only on macOS 26 (Tahoe) on an Intel MacBook 
 
 ## Credits
 
-The project started from [AppexSaverMinimal](https://github.com/AerialScreensaver/AppexSaverMinimal) by Guillaume Louel, which documents how app-extension screensavers work. Its MIT license is kept in `LICENSE-AppexSaverMinimal`.
+This project contains code derived from [AppexSaverMinimal](https://github.com/AerialScreensaver/AppexSaverMinimal) by Guillaume Louel (MIT), which documents how app-extension screensavers work. The project started as a copy of its template at commit `bac4ce8` and was then renamed and cut down. Its copyright and license notice are kept in `LICENSE-AppexSaverMinimal` and in the headers of the files that came from it.
 
 ## License
 

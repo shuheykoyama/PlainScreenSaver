@@ -3,6 +3,7 @@
 //  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
+//  Modifications copyright © 2026 shuheykoyama. Licensed under the MIT License.
 //
 //  ScreenSaverView for PlainScreenSaver. It draws nothing per frame:
 //  SSENeedsAnimationTimer is false in Info.plist, so animateOneFrame() is not

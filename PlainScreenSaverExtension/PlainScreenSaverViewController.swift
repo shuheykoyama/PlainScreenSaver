@@ -3,6 +3,7 @@
 //  PlainScreenSaverExtension
 //
 //  Copyright © 2026 Guillaume Louel. Licensed under the MIT License.
+//  Modifications copyright © 2026 shuheykoyama. Licensed under the MIT License.
 //
 //  Main view controller for the screensaver. Specified as
 //  ScreenSaverViewControllerClass in Info.plist as
