@@ -1,5 +1,6 @@
 import AppKit
-// Draws the screensaver thumbnail into the extension's asset catalog.
+// Draws the screensaver thumbnail into the extension's asset catalog, and a
+// larger copy of the same picture for the README.
 // usage: swift scripts/thumbnail.swift   (from the repository root)
 // A campfire on a forest riverbank in dim early-afternoon light, framed by
 // corner crop marks: one picture, shown full screen.
@@ -83,3 +84,5 @@ func save(_ img: CGImage, _ path: String) { try! NSBitmapImageRep(cgImage: img).
 let dir = "PlainScreenSaverExtension/Assets.xcassets/thumbnail.imageset/"
 save(draw(107, 65), dir + "thumbnail.png")
 save(draw(214, 130), dir + "thumbnail@2x.png")
+try FileManager.default.createDirectory(atPath: ".github", withIntermediateDirectories: true)
+save(draw(856, 520), ".github/thumbnail.png")
